@@ -1,0 +1,11 @@
+{
+  "claude-context-sync": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./hooks/inject-claude-sync.cjs",
+        "timeout": 5
+      }
+    ]
+  }
+}
