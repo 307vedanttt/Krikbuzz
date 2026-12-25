@@ -139,11 +139,11 @@ export function PitchTelemetry({ balls, overWorm, hideManhattan = false, }) {
             <div className="grid grid-cols-3 gap-2 text-center font-mono text-xs sm:grid-cols-6">
               {[
                 { label: 'Dots', val: telemetry.dots, cls: 'text-slate-300' },
-                { label: '1s', val: telemetry.singles, cls: 'text-telemetry' },
-                { label: '2s/3s', val: telemetry.twosThrees, cls: 'text-telemetry' },
-                { label: '4s', val: telemetry.fours, cls: 'text-boundary' },
-                { label: '6s', val: telemetry.sixes, cls: 'text-floodlight' },
-                { label: 'Wkts', val: telemetry.wickets, cls: 'text-wicket' },
+                { label: '1s', val: telemetry.singles, cls: 'text-yellow-300' },
+                { label: '2s/3s', val: telemetry.twosThrees, cls: 'text-slate-100' },
+                { label: '4s', val: telemetry.fours, cls: 'text-sky-400' },
+                { label: '6s', val: telemetry.sixes, cls: 'text-red-400' },
+                { label: 'Wkts', val: telemetry.wickets, cls: 'text-violet-400' },
             ].map((item) => (<div key={item.label} className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5 transition hover:border-floodlight/30">
                   <div className={`font-display text-2xl font-bold leading-none ${item.cls}`}>
                     {item.val}

@@ -961,7 +961,7 @@ export function MatchCentre() {
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
     return (<div ref={stageRef} className={studioView === 'home'
             ? 'min-h-screen w-full bg-[#0B1014]'
-            : 'mx-auto max-w-[1440px] px-4 pb-14 pt-4 sm:px-6'}>
+            : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
       {/* Unified Dark Top Navigation Bar */}
       <header className={studioView === 'home'
             ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0E0F12]/90 px-4 py-3 text-white backdrop-blur-md sm:px-6'
@@ -1210,7 +1210,7 @@ export function MatchCentre() {
         {/* Left Wide Primary Stage */}
         <section data-bento-reveal className={`lg:col-span-8 ${mobileTab === 'scorecard' || mobileTab === 'feed' ? 'block' : 'hidden lg:block'}`}>
           {/* Clean Underlined Stage Tabs */}
-          <div className="mb-4 flex items-center gap-6 border-b border-white/10">
+          <div className="mb-4 flex items-center gap-4 overflow-x-auto border-b border-white/10 sm:gap-6">
             {[
                     { id: 'scorecard', label: 'Scorecard & Stats', icon: BarChart3 },
                     { id: 'feed', label: 'Live Commentary', icon: Activity },

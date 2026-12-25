@@ -229,9 +229,9 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
             </p>)}
         </div>
 
-        {/* Right Controls: Commentary + This Over */}
+        {/* Right Controls: Commentary Bar + This Over */}
         <div className="flex flex-col items-start gap-3 lg:items-end">
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-1.5">
             <button type="button" onClick={onToggleAudio} className={`group inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold tracking-wide transition duration-200 ease-expo ${audioEnabled
             ? 'border-floodlight bg-floodlight text-obsidian'
             : 'border-white/15 bg-white/[0.05] text-slate-100 hover:border-floodlight/50 hover:bg-white/[0.09]'}`}>
@@ -307,11 +307,11 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
             </p>)}
 
           {momentum12.length > 0 && (<div className="flex items-center gap-1">
-              <span className="mr-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                Momentum
+              <span className="mr-1.5 font-mono text-[10px] uppercase tracking-wider text-slate-400" title="Last 12 balls: Red = Wicket, Green = 6, Amber = 4, Blue = 1-3, Slate = Dot">
+                Last 12
               </span>
-              {momentum12.map((b) => (<span key={b.seq} title={`#${b.seq}: ${b.totalRuns}r`} className={`h-2.5 w-3 rounded-sm transition-all duration-200 ${b.wicket
-                    ? 'bg-wicket shadow-[0_0_8px_rgba(239,68,68,0.8)]'
+              {momentum12.map((b) => (<span key={b.seq} title={`Ball #${b.seq}: ${b.wicket ? 'WICKET' : `${b.totalRuns} run(s)`}`} className={`h-2.5 w-3 rounded-sm transition-all duration-200 ${b.wicket
+                    ? 'bg-wicket'
                     : b.runs === 6
                         ? 'bg-floodlight shadow-[0_0_8px_rgba(180,245,58,0.8)]'
                         : b.runs === 4

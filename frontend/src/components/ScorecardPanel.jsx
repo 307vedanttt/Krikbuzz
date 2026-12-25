@@ -141,14 +141,16 @@ function ManhattanChart({ card }) {
     const maxOverRuns = Math.max(10, ...overs.map((o) => o.runs));
     const slice = overs.slice(-20);
     return (<div className="rounded-tile border border-white/10 bg-obsidian/75 p-4">
-      <div className="mb-3 flex items-center justify-between text-[11px]">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <span className="flex items-center gap-1.5 font-mono font-semibold uppercase tracking-wider text-slate-200">
           <BarChart3 className="h-3.5 w-3.5 text-boundary"/>
           Manhattan · Runs / Over
         </span>
-        <span className="font-mono text-[10px] text-slate-400">
-          {card?.battingTeam} ({slice.length} ov)
-        </span>
+        <div className="flex items-center gap-3 font-mono text-[9.5px] text-slate-400">
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-sky-400"/>Normal</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-floodlight"/>12+</span>
+          <span className="inline-flex items-center gap-1"><span className="h-2 w-2 rounded-sm bg-red-400"/>Wkt</span>
+        </div>
       </div>
 
       <div className="flex h-36 items-end justify-center gap-2 pt-5">
@@ -183,10 +185,10 @@ function ScoringMixBar({ activeBalls }) {
     const total = Math.max(1, dots + singlesTwos + fours + sixes + wickets);
     const items = [
         { label: 'Dots', val: dots, color: 'bg-slate-600', text: 'text-slate-300' },
-        { label: '1s–3s', val: singlesTwos, color: 'bg-telemetry', text: 'text-telemetry' },
-        { label: '4s', val: fours, color: 'bg-boundary', text: 'text-boundary' },
-        { label: '6s', val: sixes, color: 'bg-floodlight', text: 'text-floodlight' },
-        { label: 'Wkts', val: wickets, color: 'bg-wicket', text: 'text-red-300' },
+        { label: '1s–3s', val: singlesTwos, color: 'bg-yellow-400', text: 'text-yellow-300' },
+        { label: '4s', val: fours, color: 'bg-sky-400', text: 'text-sky-300' },
+        { label: '6s', val: sixes, color: 'bg-red-500', text: 'text-red-400' },
+        { label: 'Wkts', val: wickets, color: 'bg-violet-500', text: 'text-violet-300' },
     ];
     return (<div className="rounded-tile border border-white/10 bg-obsidian/75 p-4">
       <div className="mb-2.5 flex items-center justify-between text-[11px]">
