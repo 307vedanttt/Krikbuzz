@@ -20,6 +20,7 @@ import { ExchangePanel } from './ExchangePanel';
 import { FantasyPanel } from './FantasyPanel';
 import { SquadPanel } from './SquadPanel';
 import { HomeShowcase } from './HomeShowcase';
+import { BrandLogo } from './BrandLogo';
 function matchPriorityRank(m) {
     if (m.status === 'active')
         return 0; // Live matches ALWAYS first
@@ -965,14 +966,8 @@ export function MatchCentre() {
       <header className={studioView === 'home'
             ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0E0F12]/90 px-4 py-3 text-white backdrop-blur-md sm:px-6'
             : 'bento-surface sticky top-3 z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5'}>
-        <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center gap-2.5 text-left transition hover:opacity-85">
-          <div className="flex h-7 w-7 items-center justify-center rounded-[4px] bg-white text-[11px] font-extrabold tracking-tight text-[#0E0F12]">
-            KB
-          </div>
-          <span className="text-sm font-extrabold uppercase tracking-[0.12em] text-white">
-            Krikbuzz
-          </span>
-          <span className="font-sans text-sm font-bold text-red-400">क्रिकबज़</span>
+        <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
+          <BrandLogo size="md" />
         </button>
 
         {/* Clean Underline Navigation */}

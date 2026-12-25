@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Activity, ArrowRight, ArrowUpRight, BarChart3, Headphones, MessageSquare, Target, Users, Zap, } from 'lucide-react';
 import { apiRequest, } from '@/lib/api';
 import { HawkEye3DWagonWheel } from './HawkEye3DWagonWheel';
+import { BrandLogo } from './BrandLogo';
 export function HomeShowcase({ featuredMatch, matches, hasDemoSim, onEnterView, onOpenHighlightsAudio, }) {
     const [previewBalls, setPreviewBalls] = useState([]);
     const [shotFilter, setShotFilter] = useState('all');
@@ -342,13 +343,7 @@ export function HomeShowcase({ featuredMatch, matches, hasDemoSim, onEnterView, 
       <footer className="mt-8 border-t border-white/[0.08] bg-[#0A0B0E]">
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-6 w-6 items-center justify-center rounded bg-white text-[10px] font-extrabold text-[#0E0F12]">
-                KB
-              </div>
-              <span className="text-sm font-bold tracking-wide text-white">Krikbuzz Live</span>
-              <span className="text-xs font-bold text-red-400">क्रिकबज़</span>
-            </div>
+            <BrandLogo size="sm" />
             <p className="mt-2.5 max-w-xs text-xs leading-relaxed text-zinc-500">
               Live cricket scores, scorecards, shot charts, predictions, and fan chat.
             </p>
