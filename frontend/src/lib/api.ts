@@ -14,6 +14,7 @@ export interface LiveWorldScore {
   scoreB: string | null;
   battingTeam: string | null;
   isLive: boolean;
+  isEnded?: boolean;
   link: string;
   rawText: string;
   updatedAt: string;
@@ -160,9 +161,124 @@ export interface InningsScorecard {
   overWorm: OverWormPoint[];
 }
 
+export interface MatchMvpRow {
+  name: string;
+  team: string;
+  battingPts: number;
+  bowlingPts: number;
+  fieldingPts: number;
+  impactScore: number;
+  summary: string;
+}
+
 export interface MatchScorecardDto {
   match: MatchSummaryDto;
   inningsCards: InningsScorecard[];
+  mvpLeaderboard?: MatchMvpRow[];
+}
+
+export interface BetLegSpec {
+  marketType: 'match_winner' | 'session' | 'fast_ball' | 'fast_over';
+  side: 'back' | 'lay';
+  selectionLabel: string;
+  odds: number;
+  condition: {
+    kind:
+      | 'team_win'
+      | 'next_ball_dot'
+      | 'next_ball_run12'
+      | 'next_ball_boundary'
+      | 'next_ball_wicket'
+      | 'over_under'
+      | 'over_over'
+      | 'over_boundary'
+      | 'over_wicket'
+      | 'session_under'
+      | 'session_over';
+    team?: string;
+    innings?: number;
+    targetOver?: number;
+    line?: number;
+  };
+}
+
+export interface ExchangeMarketsDto {
+  matchId: string;
+  isLiveStreamable: boolean;
+  disclaimer: string;
+  matchWinner: Array<{
+    team: string;
+    winProb: number;
+    backOdds: number;
+    layOdds: number;
+    backLiquidity: number;
+    layLiquidity: number;
+  }>;
+  fastBall: Array<{
+    id: string;
+    label: string;
+    odds: number;
+    kind: BetLegSpec['condition']['kind'];
+  }>;
+  fastOver: {
+    innings: number;
+    over: number;
+    line: number;
+    underOdds: number;
+    overOdds: number;
+    boundaryOdds: number;
+    wicketOdds: number;
+  };
+  sessionMarket: {
+    innings: number;
+    targetOver: number;
+    label: string;
+    line: number;
+    underOdds: number;
+    overOdds: number;
+  };
+}
+
+export interface ExchangeBetDto {
+  id: number;
+  matchId: string;
+  marketType: string;
+  side: string;
+  selectionLabel: string;
+  odds: number;
+  stake: number;
+  liability: number;
+  potentialPayout: number;
+  entrySeq: number;
+  status: 'open' | 'won' | 'lost' | 'cashed_out' | 'void';
+  payout: number;
+  cashoutQuote: number | null;
+  createdAt: string;
+  settledAt: string | null;
+}
+
+export interface FantasyPlayerDto {
+  name: string;
+  team: string;
+  role: 'BAT' | 'BOWL' | 'AR' | 'WK';
+  credits: number;
+  careerRuns: number;
+  careerWickets: number;
+  livePoints: number;
+  breakdown: string;
+}
+
+export interface FantasyTeamDto {
+  id: number;
+  userId: number;
+  userName: string;
+  matchId: string;
+  players: string[];
+  captain: string;
+  viceCaptain: string;
+  totalCredits: number;
+  totalPoints: number;
+  updatedAt: string;
 }
 
 export interface LeaderboardEntry {
@@ -193,10 +309,93 @@ export interface ChatMessage {
   createdAt: string;
 }
 
+export interface CrowdReaction {
+  id: string;
+  matchId: string;
+  reaction: 'SIX!' | 'WICKET!' | 'CLUTCH!' | 'THRILLER!';
+  userName: string;
+  createdAt: string;
+}
+
 export interface AskResponse {
   answer: string;
   groundedFacts: string[];
   source: 'llm' | 'grounded-engine';
+}
+
+export interface PlayerMatchEntry {
+  matchId: string;
+  title: string;
+  eventName: string;
+  venue: string;
+  date: string;
+  format: string;
+  team: string;
+  batting: {
+    runs: number;
+    balls: number;
+    fours: number;
+    sixes: number;
+    strikeRate: string;
+    dismissal: string;
+    notOut: boolean;
+  } | null;
+  bowling: {
+    overs: string;
+    wickets: number;
+    runsConceded: number;
+    economy: string;
+  } | null;
+}
+
+export interface PlayerProfileDto {
+  name: string;
+  teams: string[];
+  source: string;
+  country: string | null;
+  battingStyle: string | null;
+  bowlingStyle: string | null;
+  careerStats: Array<{ fn: string; matchtype: string; stat: string; value: string }>;
+  summary: {
+    matches: number;
+    innings: number;
+    runs: number;
+    balls: number;
+    fours: number;
+    sixes: number;
+    highestScore: string;
+    average: string;
+    strikeRate: string;
+    notOuts: number;
+    wickets: number;
+    runsConceded: number;
+    oversBowled: string;
+    economy: string;
+    bestBowling: string;
+  };
+  recentMatches: PlayerMatchEntry[];
+}
+
+export interface PlayerSearchHit {
+  name: string;
+  teams: string[];
+  matches: number;
+  runs: number;
+  balls?: number;
+  fours?: number;
+  sixes?: number;
+  strikeRate?: string;
+  highScore?: string;
+  wickets: number;
+  economy?: string;
+  oversBowled?: string;
+}
+
+export interface PlayerLeadersDto {
+  totalIndexed: number;
+  topRunScorers: PlayerSearchHit[];
+  topWicketTakers: PlayerSearchHit[];
+  topSixHitters: PlayerSearchHit[];
 }
 
 export function getApiBaseUrl(): string {
@@ -250,15 +449,26 @@ const OFFLINE_CACHE_KEY = 'krikbuzz_offline_cache_v1';
 export interface OfflineMatchCache {
   match: MatchSummaryDto;
   balls: BallDto[];
+  scorecard?: MatchScorecardDto | null;
   cachedAt: string;
 }
 
-export function saveOfflineCache(matchId: string, match: MatchSummaryDto, balls: BallDto[]): void {
+export function saveOfflineCache(
+  matchId: string,
+  match: MatchSummaryDto,
+  balls: BallDto[],
+  scorecard?: MatchScorecardDto | null
+): void {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem(
       `${OFFLINE_CACHE_KEY}:${matchId}`,
-      JSON.stringify({ match, balls: balls.slice(-60), cachedAt: new Date().toISOString() })
+      JSON.stringify({
+        match,
+        balls: balls.slice(-60),
+        scorecard: scorecard ?? null,
+        cachedAt: new Date().toISOString(),
+      })
     );
   } catch {
     // Ignore storage quota errors

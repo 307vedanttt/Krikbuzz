@@ -48,7 +48,11 @@ function ensureColumn(
   }
 }
 
-export function createDatabase(dbPath: string): DatabaseSync {
+export function createDatabase(
+  dbPath: string,
+  options: { seedDemo?: boolean } = {}
+): DatabaseSync {
+  const seedDemo = options.seedDemo ?? dbPath === ':memory:';
   if (dbPath !== ':memory:') {
     const dir = path.dirname(path.resolve(dbPath));
     fs.mkdirSync(dir, { recursive: true });
@@ -172,6 +176,67 @@ export function createDatabase(dbPath: string): DatabaseSync {
       raw_text TEXT NOT NULL,
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS cricapi_cache (
+      cache_key TEXT PRIMARY KEY,
+      endpoint TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      fetched_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS player_profiles (
+      name_key TEXT PRIMARY KEY,
+      display_name TEXT NOT NULL,
+      country TEXT,
+      batting_style TEXT,
+      bowling_style TEXT,
+      career_stats_json TEXT,
+      updated_at INTEGER NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS wallets (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      balance INTEGER NOT NULL DEFAULT 10000,
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS exchange_bets (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+      cycle_number INTEGER NOT NULL DEFAULT 1,
+      market_type TEXT NOT NULL,
+      side TEXT NOT NULL,
+      selection_label TEXT NOT NULL,
+      selection_json TEXT NOT NULL,
+      odds REAL NOT NULL,
+      stake INTEGER NOT NULL,
+      liability INTEGER NOT NULL,
+      potential_payout INTEGER NOT NULL,
+      entry_seq INTEGER NOT NULL DEFAULT 0,
+      status TEXT NOT NULL CHECK (status IN ('open', 'won', 'lost', 'cashed_out', 'void')) DEFAULT 'open',
+      payout INTEGER NOT NULL DEFAULT 0,
+      settled_at TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_exchange_bets_match_open ON exchange_bets(match_id, status);
+    CREATE INDEX IF NOT EXISTS idx_exchange_bets_user ON exchange_bets(user_id, id DESC);
+
+    CREATE TABLE IF NOT EXISTS fantasy_teams (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      user_name TEXT NOT NULL,
+      match_id TEXT NOT NULL REFERENCES matches(id) ON DELETE CASCADE,
+      cycle_number INTEGER NOT NULL DEFAULT 1,
+      players_json TEXT NOT NULL,
+      captain TEXT NOT NULL,
+      vice_captain TEXT NOT NULL,
+      total_credits REAL NOT NULL,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      UNIQUE(user_id, match_id, cycle_number)
+    );
   `);
 
   ensureColumn(db, 'matches', 'event_name', 'TEXT');
@@ -181,12 +246,15 @@ export function createDatabase(dbPath: string): DatabaseSync {
   ensureColumn(db, 'matches', 'live_score_a', 'TEXT');
   ensureColumn(db, 'matches', 'live_score_b', 'TEXT');
   ensureColumn(db, 'matches', 'live_batting_team', 'TEXT');
+  ensureColumn(db, 'matches', 'external_scorecard_json', 'TEXT');
+  ensureColumn(db, 'matches', 'external_scorecard_at', 'INTEGER');
 
-  seedDefaults(db);
+  seedDefaults(db, seedDemo);
   return db;
 }
 
-function seedDefaults(db: DatabaseSync): void {
+function seedDefaults(db: DatabaseSync, seedDemo: boolean): void {
+  if (!seedDemo) return;
   const existingAdmin = db
     .prepare('SELECT id FROM users WHERE email = ?')
     .get('admin@krikbuzz.live') as { id: number } | undefined;

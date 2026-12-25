@@ -6,8 +6,9 @@ const demoIntervalMs = Number(process.env.DEMO_BALL_INTERVAL_MS || 2500);
 
 const ctx = createApp({
   startDemo: true,
-  startLiveFeeds: true,
+  seedDemo: true,
   demoIntervalMs,
+  startLiveFeeds: true,
 });
 
 ctx.server.listen(port, () => {

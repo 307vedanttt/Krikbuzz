@@ -5,7 +5,11 @@ import {
   generateInningsSummary,
 } from './ai.js';
 import { DEFAULT_SQUADS, type MatchFormat, type MatchSource, type MatchStatus } from './db.js';
-import { parseScoreString } from './liveFeeds.js';
+import {
+  isEndedOutcomeText,
+  parseScoreString,
+  type CricApiScorecardPayload,
+} from './liveFeeds.js';
 
 export type Bucket = '0-5' | '6-10' | '11+';
 export type ExtrasType = 'wide' | 'noball' | 'bye' | 'legbye';
@@ -201,7 +205,7 @@ export interface LeaderboardEntry {
 }
 
 export interface MatchEvent {
-  type: 'ball' | 'commentary' | 'summary' | 'prediction_scored' | 'chat' | 'match_update' | 'world_scores';
+  type: 'ball' | 'commentary' | 'summary' | 'prediction_scored' | 'chat' | 'match_update' | 'world_scores' | 'reaction';
   matchId: string;
   seq?: number;
   [key: string]: unknown;
@@ -315,7 +319,8 @@ export class MatchEngine {
   constructor(
     private readonly db: DatabaseSync,
     private readonly broadcast: (event: MatchEvent) => void,
-    private readonly getViewerCount: (matchId: string) => number = () => 0
+    private readonly getViewerCount: (matchId: string) => number = () => 0,
+    private readonly onBallSettled: (matchId: string, ball: BallDto) => void = () => {}
   ) {}
 
   startDemoLoop(intervalMs = Number(process.env.DEMO_BALL_INTERVAL_MS || 2500)): void {
@@ -363,66 +368,28 @@ export class MatchEngine {
     const allBalls = this.getBallsSince(matchId, 0);
     if (allBalls.length <= 4) return false;
 
-    // Reset match back to ball 3 and stream authentic Cricsheet deliveries live over WS
-    const initialCut = 3;
-    const kept = allBalls.slice(0, initialCut);
-    const queue = allBalls.slice(initialCut);
+    // Read-only replay stream: NEVER delete real deliveries or flip a completed match to 'active'!
     let cursor = 0;
-
-    this.db.prepare('DELETE FROM balls WHERE match_id = ? AND seq > ?').run(matchId, kept[kept.length - 1].seq);
-    this.db
-      .prepare("UPDATE matches SET status = 'active', innings = 1, target = NULL WHERE id = ?")
-      .run(matchId);
-    this.broadcast({ type: 'match_update', matchId });
-
-    const insertBall = this.db.prepare(
-      `INSERT INTO balls (
-        match_id, seq, cycle_number, innings, over_num, ball_in_over, legal_ball,
-        runs, extras, extras_type, wicket, wicket_type, fielder, dismissed_batter, shot_zone,
-        batter, non_striker, bowler, commentary
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    );
-
     const timer = setInterval(() => {
-      if (cursor >= queue.length) {
+      if (cursor >= allBalls.length) {
         this.stopRealMatchReplay(matchId);
-        this.db.prepare("UPDATE matches SET status = 'completed' WHERE id = ?").run(matchId);
         this.broadcast({ type: 'match_update', matchId });
         return;
       }
-      const next = queue[cursor++];
-      try {
-        insertBall.run(
-          matchId,
-          next.seq,
-          next.cycleNumber,
-          next.innings,
-          next.over,
-          next.ballInOver,
-          next.legalBall ? 1 : 0,
-          next.runs,
-          next.extras,
-          next.extrasType,
-          next.wicket ? 1 : 0,
-          next.wicketType,
-          next.fielder,
-          next.dismissedBatter,
-          next.shotZone,
-          next.batter,
-          next.nonStriker,
-          next.bowler,
-          next.commentary
-        );
-        this.db
-          .prepare('UPDATE matches SET innings = ?, striker = ?, non_striker = ?, bowler = ? WHERE id = ?')
-          .run(next.innings, next.batter, next.nonStriker, next.bowler, matchId);
-        this.broadcast({ type: 'ball', ...next });
-      } catch {
-        this.stopRealMatchReplay(matchId);
+      const next = allBalls[cursor++];
+      this.broadcast({ type: 'ball', ...next });
+
+      const peekNext = allBalls[cursor];
+      const overFinishedInReplay =
+        !peekNext || peekNext.over !== next.over || peekNext.innings !== next.innings;
+      if (overFinishedInReplay) {
+        this.scoreOverPredictions(matchId, next.cycleNumber, next.innings, next.over);
       }
+      this.onBallSettled(matchId, next);
     }, intervalMs);
 
     this.replayTimers.set(matchId, timer);
+    this.broadcast({ type: 'match_update', matchId });
     return true;
   }
 
@@ -515,13 +482,21 @@ export class MatchEngine {
     const rows = this.db
       .prepare(
         `SELECT * FROM matches
+         WHERE NOT (
+           id LIKE 'cricapi-%'
+           AND status = 'active'
+           AND live_score_a IS NULL
+           AND live_score_b IS NULL
+           AND external_scorecard_json IS NULL
+         )
          ORDER BY
            CASE
-             WHEN source = 'cricinfo-rss' AND status = 'active' THEN 0
+             WHEN status = 'active' AND (live_score_a IS NOT NULL OR source = 'official') THEN 0
              WHEN source = 'cricsheet' THEN 1
-             WHEN source = 'official' THEN 2
-             WHEN source = 'cricinfo-rss' THEN 3
-             ELSE 4
+             WHEN id LIKE 'cricapi-%' AND status = 'completed' THEN 2
+             WHEN status = 'completed' THEN 3
+             WHEN status = 'upcoming' THEN 4
+             ELSE 5
            END,
            COALESCE(match_date, created_at) DESC`
       )
@@ -558,8 +533,25 @@ export class MatchEngine {
     wickets: number,
     legalBalls: number,
     maxOvers: number,
-    target: number | null
+    target: number | null,
+    status: MatchStatus = 'active',
+    outcomeText: string | null = null
   ): WinProbability {
+    if (status === 'upcoming') {
+      return { teamAProb: 50, teamBProb: 50, favorite: teamA, summary: 'Match not started yet' };
+    }
+
+    if (status === 'completed' && outcomeText) {
+      const lower = outcomeText.toLowerCase();
+      if (lower.includes(teamB.toLowerCase()) && lower.includes('won')) {
+        return { teamAProb: 0, teamBProb: 100, favorite: teamB, summary: outcomeText };
+      }
+      if (lower.includes(teamA.toLowerCase()) && lower.includes('won')) {
+        return { teamAProb: 100, teamBProb: 0, favorite: teamA, summary: outcomeText };
+      }
+      return { teamAProb: 50, teamBProb: 50, favorite: teamA, summary: outcomeText };
+    }
+
     const totalBalls = maxOvers * 6;
     if (innings === 1) {
       const crr = legalBalls > 0 ? (runs / legalBalls) * 6 : 7.5;
@@ -625,31 +617,39 @@ export class MatchEngine {
     const format = (String(row.format || 'T20') as MatchFormat) || 'T20';
     const source = (String(row.source || 'official') as MatchSource) || 'official';
 
-    const teamASquad = parseJsonArray(row.team_a_squad_json, DEFAULT_SQUADS.mi);
-    const teamBSquad = parseJsonArray(row.team_b_squad_json, DEFAULT_SQUADS.csk);
+    const teamASquad = parseJsonArray(row.team_a_squad_json, []);
+    const teamBSquad = parseJsonArray(row.team_b_squad_json, []);
 
     const currentBalls = this.getInningsBalls(matchId, cycleNumber, innings);
     let runs = currentBalls.reduce((sum, b) => sum + b.totalRuns, 0);
     let wickets = currentBalls.filter((b) => b.wicket).length;
-    const legalBalls = currentBalls.filter((b) => b.legalBall).length;
+    let legalBalls = currentBalls.filter((b) => b.legalBall).length;
 
     const liveScoreA = row.live_score_a ? String(row.live_score_a) : null;
     const liveScoreB = row.live_score_b ? String(row.live_score_b) : null;
     const liveBattingTeam = row.live_batting_team ? String(row.live_batting_team) : null;
+    let hasExplicitOvers = source !== 'cricinfo-rss' && !matchId.startsWith('cricapi-');
 
-    if (source === 'cricinfo-rss' || (liveScoreA && currentBalls.length <= 5)) {
+    if (source === 'cricinfo-rss' || matchId.startsWith('cricapi-')) {
       const parsedA = parseScoreString(liveScoreA);
       const parsedB = parseScoreString(liveScoreB);
-      if (innings === 2 && parsedB) {
-        runs = parsedB.runs;
-        wickets = parsedB.wickets;
-      } else if (parsedA) {
-        runs = parsedA.runs;
-        wickets = parsedA.wickets;
+      const activeParsed = innings === 2 && parsedB ? parsedB : parsedA;
+      if (activeParsed) {
+        runs = activeParsed.runs;
+        wickets = activeParsed.wickets;
+        if (activeParsed.overs) {
+          const [ovWhole, ovPart] = activeParsed.overs.split('.');
+          legalBalls = Number(ovWhole || 0) * 6 + Number(ovPart || 0);
+          hasExplicitOvers = true;
+        } else {
+          legalBalls = 0;
+          hasExplicitOvers = false;
+        }
       }
     }
-    const overs = formatOvers(legalBalls);
-    const runRate = legalBalls > 0 ? ((runs / legalBalls) * 6).toFixed(2) : '0.00';
+
+    const overs = hasExplicitOvers ? formatOvers(legalBalls) : 'Live';
+    const runRate = hasExplicitOvers && legalBalls > 0 ? ((runs / legalBalls) * 6).toFixed(2) : '—';
 
     const ballsRemaining = Math.max(0, maxOvers * 6 - legalBalls);
     const requiredRunRate =
@@ -672,10 +672,14 @@ export class MatchEngine {
 
     let innings1Score: { runs: number; wickets: number; overs: string } | null = null;
     if (innings === 2) {
-      if (source === 'cricinfo-rss' && liveScoreA) {
+      if ((source === 'cricinfo-rss' || matchId.startsWith('cricapi-')) && liveScoreA) {
         const parsedA = parseScoreString(liveScoreA);
         if (parsedA) {
-          innings1Score = { runs: parsedA.runs, wickets: parsedA.wickets, overs: 'Inn 1' };
+          innings1Score = {
+            runs: parsedA.runs,
+            wickets: parsedA.wickets,
+            overs: parsedA.overs || 'Inn 1',
+          };
         }
       } else {
         const inn1Balls = this.getInningsBalls(matchId, cycleNumber, 1);
@@ -697,6 +701,12 @@ export class MatchEngine {
       highlights: JSON.parse(s.highlights_json) as string[],
     }));
 
+    const outcomeText = row.outcome_text ? String(row.outcome_text) : null;
+    const effectiveStatus: MatchStatus =
+      source !== 'simulated' &&
+      (source === 'cricsheet' || (status === 'active' && isEndedOutcomeText(outcomeText)))
+        ? 'completed'
+        : status;
     const winProbability = this.computeWinProbability(
       teamA,
       teamB,
@@ -705,7 +715,9 @@ export class MatchEngine {
       wickets,
       legalBalls,
       maxOvers,
-      target
+      target,
+      effectiveStatus,
+      outcomeText
     );
 
     return {
@@ -716,7 +728,7 @@ export class MatchEngine {
       venue: String(row.venue || 'Stadium Ground'),
       format,
       source,
-      status,
+      status: effectiveStatus,
       eventName: row.event_name ? String(row.event_name) : null,
       matchDate: row.match_date ? String(row.match_date) : null,
       outcomeText: row.outcome_text ? String(row.outcome_text) : null,
@@ -752,9 +764,25 @@ export class MatchEngine {
     };
   }
 
-  getScorecard(matchId: string): MatchScorecardDto | null {
+  getScorecard(matchId: string, externalCards?: CricApiScorecardPayload | null): MatchScorecardDto | null {
     const match = this.getMatchSummary(matchId);
     if (!match) return null;
+
+    if (externalCards && externalCards.inningsCards.length > 0) {
+      return { match, inningsCards: externalCards.inningsCards };
+    }
+
+    const row = this.getMatchRow(matchId);
+    if (row?.external_scorecard_json && typeof row.external_scorecard_json === 'string') {
+      try {
+        const parsed = JSON.parse(row.external_scorecard_json) as CricApiScorecardPayload;
+        if (Array.isArray(parsed.inningsCards) && parsed.inningsCards.length > 0) {
+          return { match, inningsCards: parsed.inningsCards };
+        }
+      } catch {
+        // Fallback to local balls
+      }
+    }
 
     const inningsNumbers = match.innings === 2 ? [1, 2] : [1];
     const inningsCards = inningsNumbers.map((inn) =>
@@ -964,6 +992,20 @@ export class MatchEngine {
     };
   }
 
+  pruneDemoHistory(): number {
+    const row = this.getMatchRow('demo');
+    if (!row) return 0;
+    const currentCycle = Number(row.cycle_number || 1);
+    const keepFromCycle = Math.max(1, currentCycle - 1);
+    const delBalls = this.db
+      .prepare("DELETE FROM balls WHERE match_id = 'demo' AND cycle_number < ?")
+      .run(keepFromCycle);
+    this.db
+      .prepare("DELETE FROM innings_summaries WHERE match_id = 'demo' AND cycle_number < ?")
+      .run(keepFromCycle);
+    return Number(delBalls.changes || 0);
+  }
+
   recordBall(
     matchId: string,
     input?: SimulateBallInput
@@ -997,6 +1039,14 @@ export class MatchEngine {
            WHERE id = ?`
         )
         .run(cycleNumber, squadA[0], squadA[1], squadB[squadB.length - 1], matchId);
+      // Keep demo DB payload tiny & fast while preserving strictly increasing seq
+      const keepFromCycle = Math.max(1, cycleNumber - 1);
+      this.db
+        .prepare('DELETE FROM balls WHERE match_id = ? AND cycle_number < ?')
+        .run(matchId, keepFromCycle);
+      this.db
+        .prepare('DELETE FROM innings_summaries WHERE match_id = ? AND cycle_number < ?')
+        .run(matchId, keepFromCycle);
     } else if (matchRow.status === 'completed') {
       throw Object.assign(new Error('Match is already completed'), { status: 409 });
     }
@@ -1164,6 +1214,7 @@ export class MatchEngine {
       }
     }
 
+    this.onBallSettled(matchId, ball);
     return { ball, inningsEnded, cycleCompleted };
   }
 
@@ -1535,6 +1586,69 @@ export class MatchEngine {
   getFactContext(matchId: string): MatchFactContext | null {
     const summary = this.getMatchSummary(matchId);
     if (!summary) return null;
+
+    const row = this.getMatchRow(matchId);
+    if (row?.external_scorecard_json && typeof row.external_scorecard_json === 'string') {
+      try {
+        const parsed = JSON.parse(row.external_scorecard_json) as CricApiScorecardPayload;
+        const activeCard =
+          parsed.inningsCards[summary.innings - 1] ||
+          parsed.inningsCards[parsed.inningsCards.length - 1];
+        if (activeCard) {
+          const batters: BatterStat[] = activeCard.batting
+            .map((b) => ({
+              name: b.name,
+              runs: b.runs,
+              balls: b.balls,
+              fours: b.fours,
+              sixes: b.sixes,
+              strikeRate: b.strikeRate,
+            }))
+            .sort((a, b) => b.runs - a.runs || a.balls - b.balls);
+          const bowlers: BowlerStat[] = activeCard.bowling
+            .map((bw) => ({
+              name: bw.name,
+              wickets: bw.wickets,
+              runsConceded: bw.runs,
+              legalBalls: bw.legalBalls,
+              overs: bw.overs,
+              economy: bw.economy,
+            }))
+            .sort((a, b) => b.wickets - a.wickets || a.runsConceded - b.runsConceded);
+          const totalFours = batters.reduce((s, b) => s + b.fours, 0);
+          const totalSixes = batters.reduce((s, b) => s + b.sixes, 0);
+          return {
+            title: summary.title,
+            venue: summary.venue,
+            format: summary.format,
+            innings: summary.innings,
+            runs: summary.runs,
+            wickets: summary.wickets,
+            overs: summary.overs,
+            runRate: summary.runRate,
+            requiredRunRate: summary.requiredRunRate,
+            projectedScore: summary.projectedScore,
+            target: summary.target,
+            ballsRemaining: Math.max(0, summary.maxOvers * 6 - summary.legalBalls),
+            totalBallsRecorded: Math.max(summary.legalBalls, 1),
+            totalFours,
+            totalSixes,
+            topScorer: batters[0] || null,
+            topBowler: bowlers[0] || null,
+            batters,
+            bowlers,
+            currentPartnership: activeCard.currentPartnership
+              ? `${activeCard.currentPartnership.batters.join(' & ')}`
+              : null,
+            winProbability: summary.winProbability,
+            lastBallSummary: summary.outcomeText,
+          };
+        }
+      } catch {
+        // Fallback to balls
+      }
+    }
+
     return this.computeFactContextForInnings(
       matchId,
       summary.title,

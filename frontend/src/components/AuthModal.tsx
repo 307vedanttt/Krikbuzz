@@ -7,11 +7,14 @@ import type { AuthUser } from '@/lib/api';
 interface AuthModalProps {
   open: boolean;
   onClose: () => void;
-  onAuth: (mode: 'login' | 'signup', payload: { email: string; password: string; name?: string }) => Promise<AuthUser>;
+  onAuth: (
+    mode: 'login' | 'signup',
+    payload: { email: string; password: string; name?: string }
+  ) => Promise<AuthUser>;
 }
 
 export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
-  const [mode, setMode] = useState<'login' | 'signup'>('login');
+  const [mode, setMode] = useState<'login' | 'signup'>('signup');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
@@ -34,19 +37,6 @@ export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
     }
   }
 
-  async function quickDemoLogin(demoEmail: string, demoPassword: string) {
-    setLoading(true);
-    setError(null);
-    try {
-      await onAuth('login', { email: demoEmail, password: demoPassword });
-      onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Demo login failed');
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <div
       role="dialog"
@@ -57,7 +47,7 @@ export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
       <div className="w-full max-w-md rounded-2xl border border-white/15 bg-stadium p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-white">
-            {mode === 'login' ? 'Sign In to Krikbuzz Live' : 'Create Fan Account'}
+            {mode === 'login' ? 'Sign In to Krikbuzz Live' : 'Create Your Account'}
           </h2>
           <button
             type="button"
@@ -69,60 +59,47 @@ export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <button
-            type="button"
-            disabled={loading}
-            onClick={() => void quickDemoLogin('fan@krikbuzz.live', 'fan123')}
-            className="rounded-xl border border-floodlight/30 bg-floodlight/10 px-3 py-2 text-xs font-semibold text-floodlight hover:bg-floodlight/20"
-          >
-            1-Click Demo Fan
-          </button>
-          <button
-            type="button"
-            disabled={loading}
-            onClick={() => void quickDemoLogin('admin@krikbuzz.live', 'admin123')}
-            className="rounded-xl border border-boundary/30 bg-boundary/10 px-3 py-2 text-xs font-semibold text-boundary hover:bg-boundary/20"
-          >
-            1-Click Demo Admin
-          </button>
-        </div>
-
         <form onSubmit={(e) => void submit(e)} className="mt-4 space-y-3">
           {mode === 'signup' && (
             <div>
-              <label className="mb-1 block text-xs text-slate-300">Display Name</label>
+              <label htmlFor="auth-name" className="mb-1 block text-xs text-slate-300">Display Name</label>
               <input
+                id="auth-name"
+                name="name"
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Rohan"
-                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+                placeholder="Your display name"
+                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
               />
             </div>
           )}
           <div>
-            <label className="mb-1 block text-xs text-slate-300">Email</label>
+            <label htmlFor="auth-email" className="mb-1 block text-xs text-slate-300">Email</label>
             <input
+              id="auth-email"
+              name="email"
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="fan@krikbuzz.live"
-              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+              placeholder="you@example.com"
+              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs text-slate-300">Password</label>
+            <label htmlFor="auth-password" className="mb-1 block text-xs text-slate-300">Password</label>
             <input
+              id="auth-password"
+              name="password"
               type="password"
               required
               minLength={4}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+              placeholder="Minimum 4 characters"
+              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
             />
           </div>
 
@@ -133,7 +110,7 @@ export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
             disabled={loading}
             className="w-full rounded-xl bg-floodlight py-2.5 text-sm font-bold text-obsidian transition hover:brightness-110 disabled:opacity-50"
           >
-            {loading ? 'Please wait…' : mode === 'login' ? 'Sign In' : 'Sign Up'}
+            {loading ? 'Please wait…' : mode === 'login' ? 'Sign In' : 'Create Account'}
           </button>
         </form>
 
@@ -145,7 +122,7 @@ export function AuthModal({ open, onClose, onAuth }: AuthModalProps) {
           }}
           className="mt-3 w-full text-center text-xs text-slate-400 hover:text-white"
         >
-          {mode === 'login' ? 'Need an account? Sign up as a Fan' : 'Already registered? Sign in'}
+          {mode === 'login' ? 'Need an account? Sign up' : 'Already have an account? Sign in'}
         </button>
       </div>
     </div>

@@ -17,9 +17,9 @@ interface NewMatchModalProps {
 }
 
 export function NewMatchModal({ open, onClose, onCreate }: NewMatchModalProps) {
-  const [teamA, setTeamA] = useState('India A');
-  const [teamB, setTeamB] = useState('New Zealand A');
-  const [venue, setVenue] = useState('Narendra Modi Stadium, Ahmedabad');
+  const [teamA, setTeamA] = useState('');
+  const [teamB, setTeamB] = useState('');
+  const [venue, setVenue] = useState('');
   const [format, setFormat] = useState<MatchFormat>('T20');
   const [startImmediately, setStartImmediately] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -64,35 +64,44 @@ export function NewMatchModal({ open, onClose, onCreate }: NewMatchModalProps) {
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3">
           <div className="grid grid-cols-2 gap-2.5">
             <div>
-              <label className="mb-1 block text-xs text-slate-300">Batting First (Team A)</label>
+              <label htmlFor="new-match-team-a" className="mb-1 block text-xs text-slate-300">Batting First (Team A)</label>
               <input
+                id="new-match-team-a"
+                name="teamA"
                 type="text"
                 required
                 value={teamA}
                 onChange={(e) => setTeamA(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+                placeholder="Team A"
+                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs text-slate-300">Bowling First (Team B)</label>
+              <label htmlFor="new-match-team-b" className="mb-1 block text-xs text-slate-300">Bowling First (Team B)</label>
               <input
+                id="new-match-team-b"
+                name="teamB"
                 type="text"
                 required
                 value={teamB}
                 onChange={(e) => setTeamB(e.target.value)}
-                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+                placeholder="Team B"
+                className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs text-slate-300">Stadium / Venue</label>
+            <label htmlFor="new-match-venue" className="mb-1 block text-xs text-slate-300">Stadium / Venue</label>
             <input
+              id="new-match-venue"
+              name="venue"
               type="text"
               required
               value={venue}
               onChange={(e) => setVenue(e.target.value)}
-              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white focus:border-floodlight focus:outline-none"
+              placeholder="Stadium, City"
+              className="w-full rounded-xl border border-white/15 bg-obsidian px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-floodlight focus:outline-none"
             />
           </div>
 
@@ -118,6 +127,8 @@ export function NewMatchModal({ open, onClose, onCreate }: NewMatchModalProps) {
 
           <label className="flex items-center gap-2 text-xs text-slate-300">
             <input
+              id="new-match-start-live"
+              name="startImmediately"
               type="checkbox"
               checked={startImmediately}
               onChange={(e) => setStartImmediately(e.target.checked)}
