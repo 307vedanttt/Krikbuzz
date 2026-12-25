@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
-    "test": "tsx --test test/*.test.ts",
+    "dev": "node --watch src/server.js",
+    "build": "node --check src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
     "test:load": "node scripts/ws-load-test.mjs"
   },
   "dependencies": {
