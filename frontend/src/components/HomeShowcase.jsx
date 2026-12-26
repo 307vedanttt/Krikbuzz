@@ -322,303 +322,333 @@ export function HomeShowcase({
         </div>
       </section>
 
-      {/* ACT 2 — FIXTURES & RESULTS (Exact 12-Col Equal-Height Grid) */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10">
-        <div data-act-reveal className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
-          <div>
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]">
-              Fixtures &amp; Results
-            </p>
-            <h2 className="font-editorial mt-1 text-4xl font-extrabold leading-none text-[#F4F6F4]">
-              Matches
-            </h2>
+      {/* PART 4 — SECTION 2: MATCHES & RESULTS (Crisp Daylight Paper #F7F8FA) */}
+      <section className="w-full border-b border-[#E2E7F0] bg-[#F7F8FA] py-16 text-[#0B172A]">
+        <div data-act-reveal className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#CBD5E1]/70 pb-5">
+            <div>
+              <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1E40AF]">
+                Fixtures &amp; Results
+              </p>
+              <h2 className="font-display mt-1 text-4xl font-extrabold uppercase leading-none text-[#0B172A] sm:text-5xl">
+                Matches
+              </h2>
+            </div>
+
+            <div className="flex items-center gap-1 rounded-lg border border-[#E2E7F0] bg-white p-1">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'live', label: 'Live' },
+                { id: 'final', label: 'Results' },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setMatchFilter(tab.id)}
+                  className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
+                    matchFilter === tab.id
+                      ? 'bg-[#2563EB] text-white'
+                      : 'text-slate-600 hover:text-[#0B172A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-white/[0.08] bg-[#101B16] p-1">
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'live', label: 'Live' },
-              { id: 'final', label: 'Results' },
-            ].map((tab) => (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {showDemoCard && (
               <button
-                key={tab.id}
                 type="button"
-                onClick={() => setMatchFilter(tab.id)}
-                className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
-                  matchFilter === tab.id
-                    ? 'bg-[#10B981] text-[#060C0A]'
-                    : 'text-[#94A39B] hover:text-[#F4F6F4]'
-                }`}
+                onClick={() => onEnterView('centre', 'demo')}
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#CBD5E1] bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-[#2563EB]"
               >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div data-act-reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {showDemoCard && (
-            <button
-              type="button"
-              onClick={() => onEnterView('centre', 'demo')}
-              className="group flex h-full flex-col justify-between rounded-xl border border-[#10B981]/35 bg-[#101B16] p-5 text-left transition hover:border-[#10B981]"
-            >
-              <div>
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
-                  <span className="inline-flex items-center gap-1.5 font-semibold text-[#10B981]">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#DC2626]" />
-                    Live Sim · T20
-                  </span>
-                  <span className="text-[#94A39B]">2.5s / ball</span>
-                </div>
-                <div className="mt-4 flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#1B2D4B] font-mono text-[10px] font-bold text-sky-300">
-                    SIM
-                  </span>
-                  <p className="line-clamp-1 text-sm font-semibold text-[#F4F6F4]">
-                    Live Test Simulator (id: demo)
-                  </p>
-                </div>
-                <p className="mt-3 text-xs text-[#94A39B]">
-                  Synthetic looping feed for WebSocket &amp; load testing
-                </p>
-              </div>
-              <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3 font-mono text-[10px] uppercase tracking-wider text-[#10B981]">
-                <span>Open stream</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </div>
-            </button>
-          )}
-
-          {filteredMatches.map((m) => {
-            const [tA, tB] = splitTeams(m.title);
-            const styleA = getTeamStyle(tA);
-            const styleB = getTeamStyle(tB);
-            const isLive = m.status === 'active';
-            const isUpcoming = m.status === 'upcoming';
-            return (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => onEnterView('centre', m.id)}
-                className="group flex h-full flex-col justify-between rounded-xl border border-white/[0.08] bg-[#101B16] p-5 text-left transition hover:border-white/25"
-              >
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#2563EB]" />
                 <div>
                   <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
-                    <span className={isLive ? 'font-semibold text-[#10B981]' : 'text-[#94A39B]'}>
-                      {isLive ? '● Live' : isUpcoming ? 'Upcoming' : 'Final'} · {m.format}
+                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#059669]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#059669]" />
+                      Simulator · T20
                     </span>
-                    {m.matchDate && <span className="text-[#94A39B]/75">{m.matchDate}</span>}
+                    <span className="text-slate-500">id: demo</span>
                   </div>
                   <div className="mt-4 flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white" style={{ backgroundColor: styleA.hex }}>
-                      {styleA.code}
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#0B172A] font-mono text-[10px] font-bold text-white">
+                      SIM
                     </span>
-                    <p className="line-clamp-1 text-sm font-semibold text-[#F4F6F4] group-hover:text-[#10B981]">
-                      {m.title}
+                    <p className="line-clamp-1 text-sm font-bold text-[#0B172A] group-hover:text-[#1E40AF]">
+                      Live Test Simulator (id: demo)
                     </p>
-                    {tB && (
-                      <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white" style={{ backgroundColor: styleB.hex }}>
-                        {styleB.code}
-                      </span>
-                    )}
                   </div>
-                  {isUpcoming ? (
-                    <p className="mt-3 text-xs text-[#94A39B]">Toss &amp; lineups pending</p>
-                  ) : (
-                    <div className="mt-3 flex items-baseline justify-between">
-                      <p className="font-display text-3xl font-extrabold leading-none text-[#F4F6F4] tabular-nums">
-                        {m.runs}/{m.wickets}{' '}
-                        {m.overs !== 'Live' && (
-                          <span className="font-mono text-[11px] font-normal text-[#94A39B]">
-                            ({m.overs} ov)
-                          </span>
-                        )}
+                  <p className="mt-3 text-xs text-slate-600">
+                    Synthetic looping feed for WebSocket &amp; load testing
+                  </p>
+                </div>
+                <div className="mt-5 flex items-center justify-between border-t border-[#E2E7F0] pt-3 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#1E40AF]">
+                  <span>Open simulator</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </div>
+              </button>
+            )}
+
+            {filteredMatches.map((m) => {
+              const [tA, tB] = splitTeams(m.title);
+              const styleA = getTeamStyle(tA);
+              const styleB = getTeamStyle(tB);
+              const isLive = m.status === 'active';
+              const isUpcoming = m.status === 'upcoming';
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => onEnterView('centre', m.id)}
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#E2E7F0] bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-[#2563EB]/60"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[3px]"
+                    style={{ backgroundColor: isLive ? '#059669' : styleA.hex }}
+                  />
+                  <div>
+                    <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-wider">
+                      <span className={isLive ? 'font-bold text-[#059669]' : isUpcoming ? 'font-semibold text-[#1E40AF]' : 'font-semibold text-[#D97706]'}>
+                        {isLive ? '● Live' : isUpcoming ? 'Upcoming' : 'Final'} · {m.format}
+                      </span>
+                      {m.matchDate && <span className="text-slate-500">{m.matchDate}</span>}
+                    </div>
+                    <div className="mt-4 flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white" style={{ backgroundColor: styleA.hex }}>
+                        {styleA.code}
+                      </span>
+                      <p className="line-clamp-1 text-sm font-bold text-[#0B172A] group-hover:text-[#1E40AF]">
+                        {m.title}
                       </p>
-                      {m.runRate && m.runRate !== '—' && m.overs !== 'Live' && (
-                        <span className="font-mono text-[11px] text-[#10B981] tabular-nums">
-                          CRR {m.runRate}
+                      {tB && (
+                        <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-mono text-[10px] font-bold text-white" style={{ backgroundColor: styleB.hex }}>
+                          {styleB.code}
                         </span>
                       )}
                     </div>
-                  )}
-                </div>
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.07] pt-3 text-xs text-[#94A39B]">
-                  <span className="truncate">
-                    {isLive && m.overs === 'Live'
-                      ? 'Live summary updating'
-                      : isUpcoming
-                      ? (m.venue ? formatVenue(m.venue) : 'Scheduled fixture')
-                      : m.outcomeText || (m.venue ? formatVenue(m.venue) : 'Open scorecard')}
-                  </span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 transition group-hover:translate-x-0.5 group-hover:text-[#10B981]" />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ACT 3 — 3D WAGON WHEEL & SHOT TELEMETRY (Single Unified Hairline Frame) */}
-      <section className="mx-auto w-full max-w-[1440px] px-5 py-6 sm:px-10">
-        <div data-act-reveal className="grid grid-cols-1 gap-6 rounded-2xl border border-white/[0.08] bg-[#101B16] p-5 sm:p-6 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#10B981]">
-                  Shot Chart
-                </p>
-                <h2 className="font-editorial mt-1 text-4xl font-extrabold leading-none text-[#F4F6F4]">
-                  3D Wagon Wheel
-                </h2>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { id: 'all', label: 'All' },
-                  { id: '6', label: '6s' },
-                  { id: '4', label: '4s' },
-                  { id: '1-3', label: '1–3s' },
-                ].map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => setShotFilter(f.id)}
-                    className={`rounded-md border px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider transition ${
-                      shotFilter === f.id
-                        ? 'border-[#10B981] bg-[#10B981] text-[#060C0A]'
-                        : 'border-white/10 text-[#94A39B] hover:border-white/30 hover:text-[#F4F6F4]'
-                    }`}
-                  >
-                    {f.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <HawkEye3DWagonWheel
-              balls={previewBalls}
-              activeZone={null}
-              shotFilter={shotFilter}
-            />
-          </div>
-
-          <div className="flex flex-col justify-between gap-5 border-t border-white/[0.08] pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-            <div className="space-y-5">
-              <div className="grid grid-cols-2 gap-4 border-b border-white/[0.08] pb-4">
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#94A39B]">
-                    Boundaries
-                  </p>
-                  <p className="font-display mt-1 text-4xl font-extrabold text-[#F4F6F4] tabular-nums">
-                    {shotStats.bndPct}%
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-[#94A39B]">
-                    {shotStats.fours} fours · {shotStats.sixes} sixes
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#94A39B]">
-                    Dot Balls
-                  </p>
-                  <p className="font-display mt-1 text-4xl font-extrabold text-[#F4F6F4] tabular-nums">
-                    {shotStats.dotPct}%
-                  </p>
-                </div>
-              </div>
-
-              {shotStats.topZones.length > 0 && (
-                <div className="space-y-3">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">
-                    Top Scoring Zones
-                  </p>
-                  {shotStats.topZones.map(([zone, runs]) => (
-                    <div key={zone} className="space-y-1">
-                      <div className="flex justify-between text-xs">
-                        <span className="text-[#F4F6F4]">{zone}</span>
-                        <span className="font-mono font-semibold text-[#10B981] tabular-nums">
-                          {runs}r
-                        </span>
+                    {isUpcoming ? (
+                      <p className="mt-3 text-xs text-slate-500">Toss &amp; lineups pending</p>
+                    ) : (
+                      <div className="mt-3 flex items-baseline justify-between">
+                        <p className="font-display text-4xl font-extrabold leading-none text-[#0B172A] tabular-nums">
+                          {m.runs}/{m.wickets}{' '}
+                          {m.overs !== 'Live' && (
+                            <span className="font-mono text-[11px] font-normal text-slate-500">
+                              ({m.overs} ov)
+                            </span>
+                          )}
+                        </p>
+                        {m.runRate && m.runRate !== '—' && m.overs !== 'Live' && (
+                          <span className="font-mono text-[11px] font-semibold text-[#059669] tabular-nums">
+                            CRR {m.runRate}
+                          </span>
+                        )}
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.07]">
-                        <div
-                          className="h-full rounded-full bg-[#10B981]"
-                          style={{ width: `${Math.round((runs / shotStats.maxZone) * 100)}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onEnterView('analytics', hasDemoSim ? 'demo' : featuredMatch?.id)}
-              className="w-full rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-xs font-semibold text-[#F4F6F4] transition hover:border-[#10B981]/60 hover:bg-white/[0.08]"
-            >
-              Open Full Analytics ↗
-            </button>
+                    )}
+                  </div>
+                  <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#E2E7F0] pt-3 text-xs text-slate-600">
+                    <span className="truncate">
+                      {isLive && m.overs === 'Live'
+                        ? 'Live summary updating'
+                        : isUpcoming
+                        ? (m.venue ? formatVenue(m.venue) : 'Scheduled fixture')
+                        : m.outcomeText || (m.venue ? formatVenue(m.venue) : 'Open scorecard')}
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-[#2563EB]" />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* ACT 4 — UNBOXED HAIRLINE SEASON LEADERS */}
-      {(topBatters.length > 0 || topBowlers.length > 0) && (
-        <section className="mx-auto w-full max-w-[1440px] px-5 py-14 sm:px-10">
-          <div data-act-reveal className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-            {[
-              { title: 'Most Runs', meta: 'RUNS · SR', list: topBatters, isBowler: false },
-              { title: 'Most Wickets', meta: 'WKTS · ECON', list: topBowlers, isBowler: true },
-            ].map((board) => (
-              <div key={board.title}>
-                <div className="mb-2 flex items-baseline justify-between border-b border-white/20 pb-3">
-                  <h3 className="font-editorial text-3xl font-extrabold text-[#F4F6F4]">
-                    {board.title}
-                  </h3>
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#10B981]">
-                    {board.meta}
-                  </span>
+      {/* PART 4 — SECTION 3: 3D WAGON WHEEL STAGE (Deep Stadium Navy #0B172A) */}
+      <section className="w-full bg-[#0B172A] py-16 text-white">
+        <div data-act-reveal className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl border border-white/10 bg-[#122038] p-5 sm:p-7 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-sky-400">
+                    Shot Chart
+                  </p>
+                  <h2 className="font-display mt-1 text-4xl font-extrabold uppercase leading-none text-white">
+                    3D Wagon Wheel
+                  </h2>
                 </div>
-                <div className="divide-y divide-white/[0.08]">
-                  {board.list.map((p) => (
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'all', label: 'All' },
+                    { id: '6', label: '6s' },
+                    { id: '4', label: '4s' },
+                    { id: '1-3', label: '1–3s' },
+                  ].map((f) => (
                     <button
-                      key={p.name}
+                      key={f.id}
                       type="button"
-                      onClick={() => onSelectPlayer(p.name)}
-                      className="flex w-full items-center justify-between py-3.5 text-left transition hover:bg-white/[0.03]"
+                      onClick={() => setShotFilter(f.id)}
+                      className={`rounded-md border px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-wider transition ${
+                        shotFilter === f.id
+                          ? 'border-[#2563EB] bg-[#2563EB] text-white'
+                          : 'border-white/15 text-slate-300 hover:border-white/35 hover:text-white'
+                      }`}
                     >
-                      <div className="flex items-center gap-3.5">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 font-mono text-[10px] font-bold text-[#F4F6F4]">
-                          {getPlayerInitials(p.name)}
-                        </span>
-                        <div>
-                          <p className="text-sm font-semibold text-[#F4F6F4]">{p.name}</p>
-                          <p className="font-mono text-[10px] text-[#94A39B]">
-                            {p.teams?.[0] || 'XI'} · {p.matches} mat ·{' '}
-                            {board.isBowler ? `${p.oversBowled} ov` : `HS ${p.highScore}`}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <p className="font-display text-3xl font-extrabold leading-none text-[#F4F6F4] tabular-nums">
-                          {board.isBowler ? p.wickets : p.runs}
-                        </p>
-                        <p className="font-mono text-[10px] text-[#10B981]">
-                          {board.isBowler ? `Econ ${p.economy}` : `SR ${p.strikeRate}`}
-                        </p>
-                      </div>
+                      {f.label}
                     </button>
                   ))}
                 </div>
               </div>
-            ))}
+
+              <HawkEye3DWagonWheel
+                balls={previewBalls}
+                activeZone={null}
+                shotFilter={shotFilter}
+              />
+            </div>
+
+            <div className="flex flex-col justify-between gap-5 border-t border-white/10 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+              <div className="space-y-5">
+                <div className="grid grid-cols-2 gap-4 border-b border-white/10 pb-4">
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Boundaries
+                    </p>
+                    <p className="font-display mt-1 text-4xl font-extrabold text-white tabular-nums">
+                      {shotStats.bndPct}%
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      {shotStats.fours} fours · {shotStats.sixes} sixes
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                      Dot Balls
+                    </p>
+                    <p className="font-display mt-1 text-4xl font-extrabold text-white tabular-nums">
+                      {shotStats.dotPct}%
+                    </p>
+                  </div>
+                </div>
+
+                {shotStats.topZones.length > 0 && (
+                  <div className="space-y-3">
+                    <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-sky-400">
+                      Top Scoring Zones
+                    </p>
+                    {shotStats.topZones.map(([zone, runs]) => (
+                      <div key={zone} className="space-y-1">
+                        <div className="flex justify-between text-xs">
+                          <span className="text-slate-100">{zone}</span>
+                          <span className="font-mono font-semibold text-sky-400 tabular-nums">
+                            {runs}r
+                          </span>
+                        </div>
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                          <div
+                            className="h-full rounded-full bg-[#2563EB]"
+                            style={{ width: `${Math.round((runs / shotStats.maxZone) * 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onEnterView('analytics', featuredMatch?.id)}
+                className="w-full rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]"
+              >
+                Open Full Analytics ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PART 4 — SECTION 4: SEASON LEADERS (Crisp Daylight Paper #F7F8FA) */}
+      {(topBatters.length > 0 || topBowlers.length > 0) && (
+        <section className="w-full border-t border-[#E2E7F0] bg-[#F7F8FA] py-16 text-[#0B172A]">
+          <div data-act-reveal className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[#CBD5E1]/70 pb-5">
+              <div>
+                <p className="font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1E40AF]">
+                  Indexed Archive Leaders
+                </p>
+                <h2 className="font-display mt-1 text-4xl font-extrabold uppercase leading-none text-[#0B172A] sm:text-5xl">
+                  Season Leaders
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => onEnterView('players')}
+                className="text-xs font-semibold text-[#1E40AF] hover:underline"
+              >
+                Browse all {leaders?.totalIndexed ?? 607} players ↗
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+              {[
+                { title: 'Most Runs', meta: 'RUNS · SR', list: topBatters, isBowler: false, accent: 'text-[#D97706]', rule: 'border-[#D97706]' },
+                { title: 'Most Wickets', meta: 'WKTS · ECON', list: topBowlers, isBowler: true, accent: 'text-[#059669]', rule: 'border-[#059669]' },
+              ].map((board) => (
+                <div key={board.title}>
+                  <div className={`mb-2 flex items-baseline justify-between border-b-2 ${board.rule} pb-3`}>
+                    <h3 className="font-display text-3xl font-extrabold uppercase text-[#0B172A]">
+                      {board.title}
+                    </h3>
+                    <span className={`font-mono text-[10px] font-bold uppercase tracking-wider ${board.accent}`}>
+                      {board.meta}
+                    </span>
+                  </div>
+                  <div className="divide-y divide-[#E2E7F0]">
+                    {board.list.map((p) => (
+                      <button
+                        key={p.name}
+                        type="button"
+                        onClick={() => onSelectPlayer(p.name)}
+                        className="flex w-full items-center justify-between py-3.5 text-left transition hover:bg-white/90"
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#CBD5E1] bg-white font-mono text-[10px] font-bold text-[#0B172A]">
+                            {getPlayerInitials(p.name)}
+                          </span>
+                          <div>
+                            <p className="text-sm font-semibold text-[#0B172A]">{p.name}</p>
+                            <p className="font-mono text-[10px] text-slate-500">
+                              {p.teams?.[0] || 'XI'} · {p.matches} mat ·{' '}
+                              {board.isBowler ? `${p.oversBowled} ov` : `HS ${p.highScore}`}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-display text-3xl font-extrabold leading-none text-[#0B172A] tabular-nums">
+                            {board.isBowler ? p.wickets : p.runs}
+                          </p>
+                          <p className={`font-mono text-[10px] font-semibold ${board.accent}`}>
+                            {board.isBowler ? `Econ ${p.economy}` : `SR ${p.strikeRate}`}
+                          </p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* SINGLE-ROW CLEAN FOOTER */}
-      <footer className="border-t border-white/[0.08] bg-[#060C0A] py-8">
-        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#94A39B] sm:px-10">
+      {/* SINGLE-ROW CLEAN FOOTER (Deep Stadium Navy #0B172A) */}
+      <footer className="border-t border-white/[0.08] bg-[#0B172A] py-8">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400 sm:px-10">
           <BrandLogo size="sm" tone="dark" />
           <span>Data sources: Cricsheet &amp; ESPNcricinfo</span>
         </div>
