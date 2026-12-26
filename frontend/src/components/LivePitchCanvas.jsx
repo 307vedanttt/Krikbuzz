@@ -180,7 +180,7 @@ export function LivePitchCanvas({ latestBall }) {
       // Top metadata readout inside canvas
       ctx.font = '600 10px "JetBrains Mono", monospace';
       ctx.fillStyle = 'rgba(244,246,244,0.58)';
-      ctx.fillText(b ? `OVER ${b.over}.${b.ball} · #${b.seq}` : 'WAITING FOR DELIVERY', 14, 22);
+      ctx.fillText(b ? `OVER ${Math.max(0, b.over - 1)}.${b.ballInOver ?? b.ball ?? 0} · #${b.seq}` : 'WAITING FOR DELIVERY', 14, 22);
 
       // Outcome badge right
       ctx.fillStyle = accent.color;
