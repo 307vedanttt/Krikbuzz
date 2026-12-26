@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { CheckCircle2, ExternalLink, Eye, Flame, MapPin, Pause, Play, ShieldAlert, Volume2, VolumeX, Zap, } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
 import { AudioEqualizer } from './AudioEqualizer';
+import { formatVenue, getTeamStyle } from '@/lib/teamMeta';
 function ballBadgeClass(ball) {
     if (ball.wicket)
         return 'bg-wicket/20 text-red-200 border-wicket/70';
@@ -165,7 +166,7 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
 
             <span className="inline-flex min-w-0 max-w-[260px] items-center gap-1 text-[11px] text-slate-400">
               <MapPin className="h-3 w-3 shrink-0 text-slate-500"/>
-              <span className="truncate">{match.venue}</span>
+              <span className="truncate">{formatVenue(match.venue)}</span>
             </span>
 
             <span title={`${match.activeViewers} watching`} className="inline-flex shrink-0 items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-slate-300 tabular-nums">
@@ -181,8 +182,8 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
           {/* Towering Athletic Score Display */}
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <div className="flex items-center gap-4">
-              <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-carbon text-lg font-bold tracking-tight text-white">
-                {teamInitials(battingTeam)}
+              <div className={`relative flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border font-mono text-base font-extrabold tracking-tight ${getTeamStyle(battingTeam).cls}`}>
+                {getTeamStyle(battingTeam).code}
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] leading-tight text-slate-400">

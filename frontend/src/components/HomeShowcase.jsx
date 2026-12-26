@@ -19,17 +19,7 @@ import {
 import { apiRequest } from '@/lib/api';
 import { HawkEye3DWagonWheel } from './HawkEye3DWagonWheel';
 import { BrandLogo } from './BrandLogo';
-
-function teamCode(name = '') {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return 'TM';
-  if (words.length === 1) return words[0].slice(0, 3).toUpperCase();
-  return words
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join('')
-    .toUpperCase();
-}
+import { formatVenue, getPlayerInitials, getTeamStyle } from '@/lib/teamMeta';
 
 function splitTeams(title = '') {
   const parts = title.split(/\s+vs\s+/i);
@@ -182,7 +172,7 @@ export function HomeShowcase({
       }
     }
     const topZones = [...zoneMap.entries()]
-      .sort((a, b) => b[1] - a[1])
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
       .slice(0, 4);
     const maxZone = Math.max(1, ...(topZones.map((z) => z[1])));
 
@@ -258,8 +248,8 @@ export function HomeShowcase({
             alt="Cricket stadium under floodlights at night"
             className="h-full w-full object-cover object-center will-change-transform"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0F12]/95 via-[#0E0F12]/65 to-[#0E0F12]/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0F12] via-[#0E0F12]/35 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E0F12]/90 via-[#0E0F12]/52 to-[#0E0F12]/18" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0F12] via-[#0E0F12]/30 to-transparent" />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-8 px-4 pb-12 pt-16 sm:px-6 lg:flex-row lg:items-end">
@@ -336,21 +326,21 @@ export function HomeShowcase({
                 </div>
 
                 <div className="mt-3 flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[10px] font-bold text-white">
-                    {teamCode(fTeamA)}
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-[10px] font-bold ${getTeamStyle(fTeamA).cls}`}>
+                    {getTeamStyle(fTeamA).code}
                   </span>
                   <p className="truncate text-sm font-semibold text-white">
                     {featuredMatch.title}
                   </p>
                   {fTeamB && (
-                    <span className="ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[10px] font-bold text-zinc-300">
-                      {teamCode(fTeamB)}
+                    <span className={`ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-md border font-mono text-[10px] font-bold ${getTeamStyle(fTeamB).cls}`}>
+                      {getTeamStyle(fTeamB).code}
                     </span>
                   )}
                 </div>
 
                 <div className="mt-3 flex items-baseline justify-between gap-3">
-                  <p className="text-3xl font-extrabold tracking-tight text-white tabular-nums">
+                  <p className="font-display text-5xl font-extrabold leading-none tracking-tight text-white tabular-nums">
                     {featuredMatch.runs}/{featuredMatch.wickets}
                   </p>
                   <p className="font-mono text-xs text-zinc-400 tabular-nums">
@@ -436,8 +426,9 @@ export function HomeShowcase({
             <button
               type="button"
               onClick={() => onEnterView('centre', 'demo')}
-              className="group flex flex-col justify-between rounded-xl border border-emerald-500/35 bg-[#15171C] p-4 text-left transition hover:border-emerald-400/70"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-emerald-500/40 bg-[#15171C] p-4 text-left transition hover:border-emerald-400/75"
             >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-emerald-400" />
               <div>
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
                   <span className="inline-flex items-center gap-1.5 text-emerald-400">
@@ -448,14 +439,14 @@ export function HomeShowcase({
                 </div>
 
                 <div className="mt-3 flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 font-mono text-[10px] font-bold text-emerald-300">
-                    CT
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-[10px] font-bold ${getTeamStyle('Chennai Titans').cls}`}>
+                    CSK
                   </span>
                   <p className="text-sm font-semibold text-white group-hover:text-emerald-300">
                     Chennai Titans vs Mumbai Strikers
                   </p>
-                  <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 font-mono text-[10px] font-bold text-sky-300">
-                    MS
+                  <span className={`ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-[10px] font-bold ${getTeamStyle('Mumbai Strikers').cls}`}>
+                    MI
                   </span>
                 </div>
               </div>
@@ -471,25 +462,35 @@ export function HomeShowcase({
 
           {filteredMatches.map((m) => {
             const [tA, tB] = splitTeams(m.title);
+            const styleA = getTeamStyle(tA);
+            const styleB = getTeamStyle(tB);
+            const isLive = m.status === 'active';
             return (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => onEnterView('centre', m.id)}
-                className="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#15171C] p-4 text-left transition hover:border-white/25"
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-xl border bg-[#15171C] p-4 text-left transition ${
+                  isLive
+                    ? 'border-emerald-500/40 hover:border-emerald-400/75'
+                    : 'border-white/[0.08] hover:border-white/25'
+                }`}
               >
+                {isLive && (
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-emerald-400" />
+                )}
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
                     <span
                       className={
-                        m.status === 'active'
+                        isLive
                           ? 'text-emerald-400'
                           : m.status === 'completed'
                           ? 'text-zinc-400'
                           : 'text-sky-400'
                       }
                     >
-                      {m.status === 'active'
+                      {isLive
                         ? '● Live'
                         : m.status === 'completed'
                         ? 'Final'
@@ -504,24 +505,24 @@ export function HomeShowcase({
                   </div>
 
                   <div className="mt-3 flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[10px] font-bold text-zinc-200">
-                      {teamCode(tA)}
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-[10px] font-bold ${styleA.cls}`}>
+                      {styleA.code}
                     </span>
                     <p className="line-clamp-1 text-sm font-semibold text-white group-hover:text-emerald-300">
                       {m.title}
                     </p>
                     {tB && (
-                      <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-[10px] font-bold text-zinc-300">
-                        {teamCode(tB)}
+                      <span className={`ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border font-mono text-[10px] font-bold ${styleB.cls}`}>
+                        {styleB.code}
                       </span>
                     )}
                   </div>
 
                   {m.status !== 'upcoming' && (
                     <div className="mt-2.5 flex items-baseline justify-between">
-                      <p className="font-mono text-lg font-bold text-zinc-100 tabular-nums">
+                      <p className="font-display text-3xl font-extrabold leading-none tracking-tight text-zinc-100 tabular-nums">
                         {m.runs}/{m.wickets}{' '}
-                        <span className="text-xs font-normal text-zinc-400">
+                        <span className="font-mono text-xs font-normal text-zinc-400">
                           ({m.overs} ov)
                         </span>
                       </p>
@@ -534,7 +535,7 @@ export function HomeShowcase({
 
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5 text-xs text-zinc-400">
                   <span className="truncate">
-                    {m.outcomeText || (m.venue ? m.venue : 'View scorecard & squads')}
+                    {m.outcomeText || (m.venue ? formatVenue(m.venue) : 'View scorecard & squads')}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition group-hover:translate-x-0.5 group-hover:text-white" />
                 </div>
@@ -699,7 +700,7 @@ export function HomeShowcase({
                 <span className="font-mono text-[10px] text-zinc-500">RUNS · SR</span>
               </div>
               <div className="divide-y divide-white/[0.06]">
-                {topBatters.map((p, idx) => (
+                {topBatters.map((p) => (
                   <button
                     key={p.name}
                     type="button"
@@ -707,8 +708,8 @@ export function HomeShowcase({
                     className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition hover:bg-white/[0.03]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.05] font-mono text-[11px] font-bold text-zinc-300">
-                        {idx + 1}
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-amber-400/35 bg-amber-500/15 font-mono text-[11px] font-bold text-amber-200">
+                        {getPlayerInitials(p.name)}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-white">{p.name}</p>
@@ -717,9 +718,13 @@ export function HomeShowcase({
                         </p>
                       </div>
                     </div>
-                    <div className="shrink-0 text-right font-mono">
-                      <p className="text-sm font-bold text-amber-300 tabular-nums">{p.runs}</p>
-                      <p className="text-[10px] text-zinc-400 tabular-nums">SR {p.strikeRate}</p>
+                    <div className="shrink-0 text-right">
+                      <p className="font-display text-2xl font-extrabold leading-none text-amber-300 tabular-nums">
+                        {p.runs}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
+                        SR {p.strikeRate}
+                      </p>
                     </div>
                   </button>
                 ))}
@@ -735,7 +740,7 @@ export function HomeShowcase({
                 <span className="font-mono text-[10px] text-zinc-500">WKTS · ECON</span>
               </div>
               <div className="divide-y divide-white/[0.06]">
-                {topBowlers.map((p, idx) => (
+                {topBowlers.map((p) => (
                   <button
                     key={p.name}
                     type="button"
@@ -743,8 +748,8 @@ export function HomeShowcase({
                     className="flex w-full items-center justify-between gap-3 py-2.5 text-left transition hover:bg-white/[0.03]"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/[0.05] font-mono text-[11px] font-bold text-zinc-300">
-                        {idx + 1}
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-400/35 bg-emerald-500/15 font-mono text-[11px] font-bold text-emerald-200">
+                        {getPlayerInitials(p.name)}
                       </span>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-white">{p.name}</p>
@@ -753,11 +758,11 @@ export function HomeShowcase({
                         </p>
                       </div>
                     </div>
-                    <div className="shrink-0 text-right font-mono">
-                      <p className="text-sm font-bold text-emerald-400 tabular-nums">
-                        {p.wickets} wkts
+                    <div className="shrink-0 text-right">
+                      <p className="font-display text-2xl font-extrabold leading-none text-emerald-400 tabular-nums">
+                        {p.wickets}
                       </p>
-                      <p className="text-[10px] text-zinc-400 tabular-nums">
+                      <p className="mt-0.5 font-mono text-[10px] text-zinc-400 tabular-nums">
                         Econ {p.economy}
                       </p>
                     </div>

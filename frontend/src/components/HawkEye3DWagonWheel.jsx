@@ -504,7 +504,7 @@ export function HawkEye3DWagonWheel({ balls, activeZone, shotFilter, onSelectSho
             { id: 'broadcast', label: 'Broadcast 3D' },
             { id: 'aerial', label: 'Aerial' },
             { id: 'top', label: 'Top-Down' },
-        ].map((c) => (<button key={c.id} type="button" onClick={() => applyPreset(c.id)} className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${preset === c.id
+        ].map((c) => (<button key={c.id} type="button" onClick={() => applyPreset(c.id)} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${preset === c.id
                 ? 'border-floodlight bg-floodlight text-void'
                 : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'}`}>
               <Camera className="h-3 w-3"/>

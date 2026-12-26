@@ -971,7 +971,11 @@ export function MatchCentre() {
         </button>
 
         {/* Clean Underline Navigation */}
-        <nav aria-label="Primary studio navigation" className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-0.5 lg:order-2 lg:w-auto lg:pb-0">
+        <nav
+          aria-label="Primary studio navigation"
+          style={{ WebkitMaskImage: 'linear-gradient(to right, black 88%, transparent 100%)', maskImage: 'linear-gradient(to right, black 88%, transparent 100%)' }}
+          className="order-3 flex w-full items-center gap-5 overflow-x-auto pb-0.5 pr-6 lg:order-2 lg:w-auto lg:pb-0 lg:pr-0 lg:[mask-image:none] lg:[-webkit-mask-image:none]"
+        >
           {[
             { id: 'home', label: 'Home' },
             { id: 'centre', label: 'Match Centre' },
