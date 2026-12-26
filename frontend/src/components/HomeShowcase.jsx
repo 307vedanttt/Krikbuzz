@@ -272,34 +272,62 @@ export function HomeShowcase({
             </div>
           </div>
 
-          {featuredMatch && (
+          {featuredMatch && (() => {
+            const fStyleA = getTeamStyle(fTeamA);
+            const fStyleB = getTeamStyle(fTeamB);
+            return (
             <button
               type="button"
               onClick={() => onEnterView('centre', featuredMatch.id)}
-              className="group w-full max-w-[360px] rounded-[2px] border border-white/25 bg-[#121B1D]/90 p-5 text-left transition hover:border-[#F7F3EA]"
+              style={{
+                background: `linear-gradient(135deg, ${fStyleA.hex}28 0%, rgba(18,27,29,0.92) 48%, ${fStyleB.hex}28 100%)`,
+              }}
+              className="group relative w-full max-w-[360px] overflow-hidden rounded-[2px] border border-white/25 p-5 text-left transition hover:border-[#F7F3EA]"
             >
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px]"
+                style={{ background: `linear-gradient(90deg, ${fStyleA.hex}, ${fStyleB.hex})` }}
+              />
               <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em]">
-                <span className={featuredMatch.status === 'active' ? 'text-[#4CC3D1]' : 'text-zinc-300'}>
+                <span className={featuredMatch.status === 'active' ? 'text-[#4CC3D1]' : 'text-zinc-200'}>
                   {featuredMatch.status === 'active' ? 'Live Now' : 'Final Result'} · {featuredMatch.format}
                 </span>
-                <span className="text-zinc-300 group-hover:text-white">Scorecard ↗</span>
+                <span className="text-zinc-200 group-hover:text-white">Scorecard ↗</span>
               </div>
-              <p className="mt-2 truncate text-sm font-semibold text-white">
-                {featuredMatch.title}
-              </p>
-              <div className="mt-2 flex items-baseline justify-between gap-3">
+              <div className="mt-2.5 flex items-center gap-2">
+                <span
+                  className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] font-mono text-[8px] font-bold text-white"
+                  style={{ backgroundColor: fStyleA.hex }}
+                >
+                  {fStyleA.code}
+                </span>
+                <p className="truncate text-sm font-semibold text-white">
+                  {featuredMatch.title}
+                </p>
+                {fTeamB && (
+                  <span
+                    className="ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] font-mono text-[8px] font-bold text-white"
+                    style={{ backgroundColor: fStyleB.hex }}
+                  >
+                    {fStyleB.code}
+                  </span>
+                )}
+              </div>
+              <div className="mt-2.5 flex items-baseline justify-between gap-3">
                 <p className="font-editorial text-5xl font-extrabold leading-none text-[#F7F3EA] tabular-nums">
                   {featuredMatch.runs}/{featuredMatch.wickets}
                 </p>
-                <p className="font-mono text-[11px] text-zinc-300 tabular-nums">
+                <p className="font-mono text-[11px] text-zinc-200 tabular-nums">
                   {featuredMatch.overs} ov · CRR {featuredMatch.runRate}
                 </p>
               </div>
-              <p className="mt-2.5 truncate border-t border-white/15 pt-2 text-xs italic text-zinc-300">
-                {featuredMatch.outcomeText || `${getTeamStyle(fTeamA).code} vs ${getTeamStyle(fTeamB).code}`}
+              <p className="mt-2.5 truncate border-t border-white/15 pt-2 text-xs italic text-zinc-200">
+                {featuredMatch.outcomeText || `${fStyleA.code} vs ${fStyleB.code}`}
               </p>
             </button>
-          )}
+            );
+          })()}
         </div>
 
         {/* Minimal 6-Chapter Bottom Scrubber (left-aligned to hero grid) */}
@@ -378,6 +406,8 @@ export function HomeShowcase({
 
             {ledgerMatches.map((m) => {
               const [tA, tB] = splitTeams(m.title);
+              const styleA = getTeamStyle(tA);
+              const styleB = getTeamStyle(tB);
               const isLive = m.status === 'active';
               const isUpcoming = m.status === 'upcoming';
               return (
@@ -385,15 +415,36 @@ export function HomeShowcase({
                   key={m.id}
                   type="button"
                   onClick={() => onEnterView('centre', m.id)}
-                  className="group flex flex-col justify-between border-t border-[#14191F]/15 p-6 text-left transition hover:bg-white sm:border-t"
+                  style={{
+                    background: `linear-gradient(135deg, ${styleA.hex}14 0%, #FFFFFF 48%, ${styleB.hex}14 100%)`,
+                  }}
+                  className="group relative flex flex-col justify-between overflow-hidden border-t border-[#14191F]/15 p-6 text-left transition hover:brightness-[0.98]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[3px]"
+                    style={{ background: `linear-gradient(90deg, ${styleA.hex}, ${styleB.hex})` }}
+                  />
                   <div>
                     <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
                       <span className={isLive ? 'font-bold text-[#AD1049]' : 'text-[#4B5563]'}>
                         {isLive ? '● Live' : isUpcoming ? 'Upcoming' : 'Final'} · {m.format}
                       </span>
-                      <span className="rounded-[2px] border border-[#14191F]/20 px-1.5 py-0.5 text-[9px] text-[#4B5563]">
-                        {getTeamStyle(tA).code}{tB ? ` / ${getTeamStyle(tB).code}` : ''}
+                      <span className="inline-flex items-center gap-1">
+                        <span
+                          className="rounded-[2px] px-1.5 py-0.5 text-[9px] font-bold text-white"
+                          style={{ backgroundColor: styleA.hex }}
+                        >
+                          {styleA.code}
+                        </span>
+                        {tB && (
+                          <span
+                            className="rounded-[2px] px-1.5 py-0.5 text-[9px] font-bold text-white"
+                            style={{ backgroundColor: styleB.hex }}
+                          >
+                            {styleB.code}
+                          </span>
+                        )}
                       </span>
                     </div>
 
