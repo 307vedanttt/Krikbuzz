@@ -54,8 +54,8 @@ export function LivePitchCanvas({ latestBall }) {
       const b = ballRef.current;
       const accent = getOutcomeAccent(b);
       const elapsed = (now - startRef.current) * 0.001;
-      const progress = reducedMotion ? 1 : (elapsed % 2.4) / 1.45;
-      const t = Math.max(0, Math.min(1, progress));
+      const duration = 1.35;
+      const t = reducedMotion ? 1 : Math.max(0, Math.min(1, elapsed / duration));
 
       ctx.clearRect(0, 0, width, height);
 
@@ -194,15 +194,19 @@ export function LivePitchCanvas({ latestBall }) {
       ctx.fillStyle = 'rgba(148,163,155,0.72)';
       ctx.fillText('Illustrative pitch path · live delivery outcome', 14, height - 12);
 
-      rafId = requestAnimationFrame(draw);
+      if (t < 1 && !reducedMotion) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
     }
 
     rafId = requestAnimationFrame(draw);
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
     };
-  }, []);
+  }, [latestBall?.seq]);
 
   return (
     <canvas

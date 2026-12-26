@@ -996,14 +996,14 @@ export function MatchCentre() {
     }
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
-    return (<div ref={stageRef} className="min-h-screen w-full bg-[#09110E] text-[#F4F6F4]">
+    return (<div ref={stageRef} className="min-h-screen w-full bg-[#0B172A] text-[#F8FAFC]">
       <div className={studioView === 'home'
             ? 'w-full'
             : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
-      {/* Single Unified 56px Top Navigation Bar */}
+      {/* Part 2: Precision 60px Broadcast Navigation Bar */}
       <header className={studioView === 'home'
-            ? 'sticky top-0 z-30 flex min-h-[56px] w-full flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#09110E]/92 px-5 py-2.5 text-[#F4F6F4] backdrop-blur-md sm:px-10'
-            : 'bento-surface sticky top-3 z-30 mb-5 flex min-h-[56px] flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-2'}>
+            ? 'sticky top-0 z-30 flex min-h-[60px] w-full flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-[#0B172A] px-5 py-2.5 text-[#F8FAFC] sm:px-10'
+            : 'sticky top-0 z-30 mb-6 flex min-h-[60px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-[#0B172A] px-2 py-2.5'}>
         <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
           <BrandLogo size="md" tone="dark" />
         </button>
@@ -1023,9 +1023,9 @@ export function MatchCentre() {
             { id: 'players', label: 'Players' },
         ].map((v) => {
             const active = studioView === v.id;
-            return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-1.5 text-[12.5px] font-semibold transition ${active
-                    ? 'text-[#F4F6F4] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#10B981]'
-                    : 'text-[#94A39B] hover:text-[#F4F6F4]'}`}>
+            return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-2 text-[13px] font-medium tracking-[0.01em] transition ${active
+                    ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#2563EB]'
+                    : 'text-slate-400 hover:text-white'}`}>
                 {v.label}
               </button>);
         })}
@@ -1041,12 +1041,12 @@ export function MatchCentre() {
             role="status"
             aria-atomic="true"
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${wsStatus === 'live'
-            ? 'border-[#10B981]/35 bg-[#10B981]/10 text-[#10B981] hover:border-[#10B981]/65'
+            ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/65'
             : wsStatus === 'connecting'
-                ? 'border-white/15 bg-white/[0.04] text-[#94A39B]'
+                ? 'border-white/15 bg-white/[0.04] text-slate-300'
                 : wsStatus === 'dropped'
                     ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
-                    : 'border-[#DC2626]/40 bg-[#DC2626]/10 text-red-200'}`}
+                    : 'border-red-500/40 bg-red-500/10 text-red-200'}`}
           >
             {wsStatus === 'live' ? (<Radio className="h-3 w-3 animate-pulse"/>) : (<WifiOff className="h-3 w-3"/>)}
             <span className="hidden sm:inline">
@@ -1076,7 +1076,7 @@ export function MatchCentre() {
               <button type="button" onClick={handleLogout} aria-label="Sign out" title="Sign out" className={`rounded-full p-1 ${studioView === 'home' ? 'text-[#6B7280] hover:bg-black/5 hover:text-[#111827]' : 'text-slate-400 hover:bg-white/10 hover:text-white'}`}>
                 <LogOut className="h-3.5 w-3.5"/>
               </button>
-            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#F4F6F4] px-4 py-1.5 text-xs font-semibold text-[#09110E] transition hover:bg-white">
+            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]">
               <LogIn className="h-3.5 w-3.5"/>
               Sign In
             </button>)}

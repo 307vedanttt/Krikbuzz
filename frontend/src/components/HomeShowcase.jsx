@@ -88,20 +88,31 @@ export function HomeShowcase({
       .catch(() => {});
 
     const previewMatchId = hasDemoSim ? 'demo' : featuredMatch?.id;
+    let lastSeq = 0;
     const loadBalls = () => {
       if (!previewMatchId) return;
-      apiRequest(`/api/matches/${previewMatchId}/balls?since=0`)
+      apiRequest(`/api/matches/${previewMatchId}/balls?since=${lastSeq}`)
         .then((res) => {
-          if (alive && Array.isArray(res.balls)) {
-            setPreviewBalls(res.balls.slice(-72));
+          if (alive && Array.isArray(res.balls) && res.balls.length > 0) {
+            const newest = res.balls[res.balls.length - 1];
+            if (newest?.seq) lastSeq = newest.seq;
+            setPreviewBalls((prev) => {
+              const seen = new Set(prev.map((b) => b.seq));
+              const merged = [...prev, ...res.balls.filter((b) => !seen.has(b.seq))];
+              return merged.slice(-72);
+            });
           }
         })
         .catch(() => {});
     };
 
     loadBalls();
-    // Poll demo balls gently so the hero LivePitchCanvas updates in sync on Home
-    const iv = hasDemoSim ? setInterval(loadBalls, 3000) : null;
+    // Lightweight incremental poll only while tab is visible
+    const iv = hasDemoSim
+      ? setInterval(() => {
+          if (!document.hidden) loadBalls();
+        }, 4000)
+      : null;
     return () => {
       alive = false;
       if (iv) clearInterval(iv);
@@ -230,7 +241,7 @@ export function HomeShowcase({
 
           {/* Right 5 Cols — Signature Animated LivePitchCanvas + Score Plate */}
           <div className="flex flex-col gap-3 lg:col-span-5">
-            <div className="rounded-xl border border-white/10 bg-[#101B16]/90 p-4 backdrop-blur-md">
+            <div className="rounded-xl border border-white/10 bg-[#122038]/95 p-4">
               <div className="mb-3 flex items-center justify-between">
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#94A39B]">
                   {hasDemoSim ? 'Live Delivery · CSK vs MI' : 'Latest Delivery'}
@@ -251,7 +262,7 @@ export function HomeShowcase({
               <button
                 type="button"
                 onClick={() => onEnterView('centre', featuredMatch.id)}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#101B16]/90 px-4 py-3.5 text-left backdrop-blur-md transition hover:border-[#10B981]/50"
+                className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#122038]/95 px-4 py-3.5 text-left transition hover:border-[#2563EB]/60"
               >
                 <div className="min-w-0">
                   <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#94A39B]">
