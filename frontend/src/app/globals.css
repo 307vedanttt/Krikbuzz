@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
@@ -14,16 +14,13 @@ html {
 }
 
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #007a53;
   outline-offset: 2px;
 }
 
 body {
-  background-color: #060a16;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(30, 58, 138, 0.28), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(225, 29, 72, 0.08), transparent 60%);
-  color: #f8fafc;
+  background-color: #f4f5f6;
+  color: #111827;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -31,7 +28,7 @@ body {
 /* Tailored thin neutral scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-color: rgba(17, 24, 39, 0.18) transparent;
 }
 
 *::-webkit-scrollbar {
@@ -44,12 +41,12 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(17, 24, 39, 0.18);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(17, 24, 39, 0.34);
 }
 
 .tabular-nums {
@@ -72,23 +69,12 @@ body {
   }
 }
 
-/* Broadcast navy elevated card */
+/* Crisp flat editorial card — zero neon glows, zero gradient slop */
 .bento-surface {
   position: relative;
-  background: linear-gradient(180deg, rgba(16, 25, 51, 0.96) 0%, rgba(11, 17, 36, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-}
-
-/* F1 / IPL diagonal broadcast header accent */
-.broadcast-stripe {
-  background-image: repeating-linear-gradient(
-    -55deg,
-    rgba(255, 255, 255, 0.03) 0px,
-    rgba(255, 255, 255, 0.03) 8px,
-    transparent 8px,
-    transparent 16px
-  );
+  background-color: #ffffff;
+  border: 1px solid #e2e5e9;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
 }
 
 .bento-spotlight > :not(.absolute) {
