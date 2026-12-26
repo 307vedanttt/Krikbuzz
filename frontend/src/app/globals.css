@@ -19,10 +19,26 @@ html {
 }
 
 body {
-  background-color: #f2f4f1;
-  color: #14191f;
+  background-color: #08090c;
+  color: #f5f0e6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.55) 50%, transparent 100%);
+}
+
+.luxury-card {
+  position: relative;
+  background: linear-gradient(160deg, rgba(24, 27, 34, 0.92) 0%, rgba(12, 14, 18, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  transition: border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.luxury-card:hover {
+  border-color: rgba(212, 175, 55, 0.52);
+  transform: translateY(-2px);
 }
 
 .font-editorial {
