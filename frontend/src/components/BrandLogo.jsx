@@ -64,25 +64,16 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
       <BrandMark className={`${markSize} shrink-0`} />
       <span className="flex items-baseline gap-2">
         <span
-          className={`text-sm font-extrabold uppercase tracking-[0.16em] ${
+          className={`font-editorial text-xl font-extrabold uppercase leading-none tracking-[0.06em] ${
             isLight ? 'text-[#14191F]' : 'text-white'
           }`}
         >
           Krikbuzz
         </span>
-        <span
-          className={`rounded-[2px] px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
-            isLight
-              ? 'bg-[#AD1049]/10 text-[#AD1049]'
-              : 'bg-emerald-500/15 text-emerald-400'
-          }`}
-        >
-          Live
-        </span>
         {showHindi && (
           <span
-            className={`font-sans text-xs font-bold tracking-normal ${
-              isLight ? 'text-[#7C2D12]' : 'text-red-400'
+            className={`font-hindi text-xs font-semibold leading-none ${
+              isLight ? 'text-[#AD1049]' : 'text-rose-400'
             }`}
           >
             क्रिकबज़
