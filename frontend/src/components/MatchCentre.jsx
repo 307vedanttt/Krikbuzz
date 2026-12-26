@@ -1076,8 +1076,8 @@ export function MatchCentre() {
 
           <button type="button" onClick={() => void handleToggleWicketAlerts()} aria-label="Toggle wicket alerts" title="Enable browser push notifications for live wickets" className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${studioView === 'home'
             ? wicketAlerts
-                ? 'border-[#991B1B]/40 bg-red-50 text-[#991B1B]'
-                : 'border-[#E2E0D8] bg-[#F6F5F0] text-[#4B5563] hover:text-[#111827]'
+                ? 'border-[#AD1049]/50 bg-rose-50 text-[#AD1049]'
+                : 'border-[#14191F]/20 bg-white text-[#14191F] hover:border-[#14191F]/50'
             : wicketAlerts
                 ? 'border-wicket/50 bg-wicket/15 text-red-200'
                 : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'}`}>

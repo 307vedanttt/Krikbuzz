@@ -221,8 +221,8 @@ export function HomeShowcase({
             alt="International cricket stadium illuminated under floodlights"
             className="h-full w-full object-cover object-center will-change-transform"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1517]/95 via-[#0E1517]/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1517]/90 via-transparent to-[#0E1517]/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#121B1D]/90 via-[#121B1D]/45 to-[#121B1D]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#121B1D]/90 via-transparent to-[#121B1D]/45" />
         </div>
 
         {/* Quiet Corner Disclaimers / Mission Telemetry */}
@@ -246,9 +246,9 @@ export function HomeShowcase({
               <br />
               Every seat.
             </h1>
-            <p className="mt-5 max-w-[430px] text-[15px] leading-[1.6] text-zinc-200/95">
-              Sub-second live scorecards, gapless reconnect replay, interactive 3D
-              shot charts, audio commentary, and grounded match Q&amp;A.
+            <p className="mt-5 max-w-[440px] text-[15px] leading-[1.6] text-zinc-200/90">
+              Sub-second scoreboards, ordered replay after any signal drop,
+              interactive 3D Wagon Wheel plots, and grounded match Q&amp;A.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -264,7 +264,7 @@ export function HomeShowcase({
                 <button
                   type="button"
                   onClick={() => onOpenHighlightsAudio(featuredMatch.id)}
-                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/35 bg-black/25 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F2F4F1] transition hover:border-white hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-white/40 bg-[#121B1D]/80 px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F2F4F1] transition hover:border-white hover:bg-[#121B1D]"
                 >
                   <Headphones className="h-3.5 w-3.5" /> Highlights Audio
                 </button>
@@ -276,7 +276,7 @@ export function HomeShowcase({
             <button
               type="button"
               onClick={() => onEnterView('centre', featuredMatch.id)}
-              className="group w-full max-w-[356px] rounded-[2px] border border-white/20 bg-[#0E1517]/90 p-5 text-left shadow-2xl transition hover:border-[#F7F3EA]"
+              className="group w-full max-w-[360px] rounded-[2px] border border-white/25 bg-[#121B1D]/90 p-5 text-left transition hover:border-[#F7F3EA]"
             >
               <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em]">
                 <span className={featuredMatch.status === 'active' ? 'text-[#4CC3D1]' : 'text-zinc-300'}>
@@ -302,17 +302,19 @@ export function HomeShowcase({
           )}
         </div>
 
-        {/* Minimal 6-Chapter Bottom Scrubber */}
-        <div className="relative z-10 w-full border-t border-white/15 bg-[#0E1517]">
+        {/* Minimal 6-Chapter Bottom Scrubber (left-aligned to hero grid) */}
+        <div className="relative z-10 w-full border-t border-white/15 bg-[#121B1D]/90">
           <div className="no-scrollbar mx-auto flex w-full max-w-[1440px] items-center overflow-x-auto px-5 sm:px-10">
-            {CHAPTERS.map((ch) => {
+            {CHAPTERS.map((ch, idx) => {
               const active = activeChapter === ch.id;
               return (
                 <button
                   key={ch.id}
                   type="button"
                   onClick={() => jumpTo(ch.id)}
-                  className={`relative shrink-0 px-4 py-3.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                  className={`relative shrink-0 py-3.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                    idx === 0 ? 'pl-0 pr-5' : 'px-5'
+                  } ${
                     active ? 'text-[#F7F3EA]' : 'text-zinc-400 hover:text-zinc-200'
                   }`}
                 >
@@ -330,7 +332,7 @@ export function HomeShowcase({
       {/* 2. DRAFTING PAPER BAND — UNBOXED LIVE MATCH LEDGER (#band-ledger) */}
       <section
         id="band-ledger"
-        className="w-full border-b border-[#14191F]/12 bg-[#F2F4F1] py-20 text-[#14191F] sm:py-24"
+        className="w-full border-b border-[#14191F]/15 bg-[#F2F4F1] py-20 text-[#14191F] sm:py-24"
       >
         <div data-editorial-lift className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#14191F] pb-5">
@@ -602,7 +604,7 @@ export function HomeShowcase({
       {/* 5. DRAFTING PAPER BAND — REAL 4-COLUMN KPIs & SEASON LEADERS (#band-stats) */}
       <section
         id="band-stats"
-        className="w-full border-b border-[#14191F]/12 bg-[#F2F4F1] py-20 text-[#14191F] sm:py-24"
+        className="w-full border-b border-[#14191F]/15 bg-[#F2F4F1] py-20 text-[#14191F] sm:py-24"
       >
         <div data-editorial-lift className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
           <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#AD1049]">
@@ -649,7 +651,7 @@ export function HomeShowcase({
                     Runs · SR
                   </span>
                 </div>
-                <div className="divide-y divide-[#14191F]/12">
+                <div className="divide-y divide-[#14191F]/15">
                   {topBatters.map((p) => (
                     <button
                       key={p.name}
@@ -688,7 +690,7 @@ export function HomeShowcase({
                     Wkts · Econ
                   </span>
                 </div>
-                <div className="divide-y divide-[#14191F]/12">
+                <div className="divide-y divide-[#14191F]/15">
                   {topBowlers.map((p) => (
                     <button
                       key={p.name}
