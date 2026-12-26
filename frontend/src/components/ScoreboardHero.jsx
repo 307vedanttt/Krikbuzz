@@ -232,10 +232,10 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
 
         {/* Right Controls: Commentary Bar + This Over */}
         <div className="flex flex-col items-start gap-3 lg:items-end">
-          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.02] p-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[#0B172A]/80 p-1.5">
             <button type="button" onClick={onToggleAudio} className={`group inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold tracking-wide transition duration-200 ease-expo ${audioEnabled
-            ? 'border-floodlight bg-floodlight text-obsidian'
-            : 'border-white/15 bg-white/[0.05] text-slate-100 hover:border-floodlight/50 hover:bg-white/[0.09]'}`}>
+            ? 'border-[#2563EB] bg-[#2563EB] text-white'
+            : 'border-white/15 bg-white/[0.05] text-slate-100 hover:border-[#2563EB]/60 hover:bg-white/[0.09]'}`}>
               {audioEnabled ? (<>
                   <Volume2 className="h-3.5 w-3.5"/>
                   <AudioEqualizer active={Boolean(isSpeaking)} bars={6}/>

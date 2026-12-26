@@ -1102,7 +1102,7 @@ export function MatchCentre() {
         <div className="flex flex-wrap items-center gap-2">
           <select id="quick-match-select" name="quickMatchSelect" aria-label="Switch match" value={matchId || ''} onChange={(e) => setMatchId(e.target.value)} className="min-w-[240px] flex-1 cursor-pointer rounded-xl border border-white/15 bg-stadium/95 px-3.5 py-2 text-xs font-semibold text-white transition hover:border-floodlight/50 sm:max-w-md">
             {hasDemoSim && (<option value="demo">
-                ● LIVE SIM · Chennai Titans vs Mumbai Strikers · BLITZ
+                SIMULATOR · Live Test Feed (id: demo)
               </option>)}
             {matches.map((m) => {
                 const prefix = m.status === 'active'
@@ -1275,9 +1275,9 @@ export function MatchCentre() {
                                 setMobileTab(tab.id);
                             }
                         }} className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-3 text-xs font-bold uppercase tracking-wider transition sm:text-[13px] ${active
-                            ? 'border-floodlight text-white'
+                            ? 'border-[#2563EB] text-white'
                             : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
-                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-floodlight' : ''}`}/>
+                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#60A5FA]' : ''}`}/>
                   {tab.label}
                 </button>);
                 })}
@@ -1316,9 +1316,9 @@ export function MatchCentre() {
                     const Icon = t.icon;
                     const active = arenaTab === t.id;
                     return (<button key={t.id} type="button" aria-pressed={active} onClick={() => setArenaTab(t.id)} className={`inline-flex flex-1 items-center justify-center gap-1.5 border-b-2 pb-3 text-[11px] font-bold uppercase tracking-wider transition ${active
-                            ? 'border-floodlight text-white'
+                            ? 'border-[#2563EB] text-white'
                             : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
-                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-floodlight' : ''}`}/>
+                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#60A5FA]' : ''}`}/>
                   {t.label}
                 </button>);
                 })}
