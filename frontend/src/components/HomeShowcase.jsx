@@ -195,7 +195,7 @@ export function HomeShowcase({
 
       {/* 0. LIVE BROADCAST SCORE TICKER */}
       <div className="w-full border-b border-slate-700/40 bg-[#090F22]">
-        <div className="mx-auto flex w-full max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-6">
+        <div className="no-scrollbar mx-auto flex w-full max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-6">
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded bg-[#E11D48] px-2 py-0.5 font-display text-xs font-extrabold uppercase italic tracking-wider text-white">
             Live Desk
           </span>
@@ -548,20 +548,26 @@ export function HomeShowcase({
                     <div className="mt-3 flex items-baseline justify-between">
                       <p className="font-display text-4xl font-extrabold italic leading-none tracking-tight text-white tabular-nums">
                         {m.runs}/{m.wickets}{' '}
-                        <span className="font-mono text-xs font-normal not-italic text-slate-400">
-                          ({m.overs} ov)
-                        </span>
+                        {m.overs !== 'Live' && (
+                          <span className="font-mono text-xs font-normal not-italic text-slate-400">
+                            ({m.overs} ov)
+                          </span>
+                        )}
                       </p>
-                      <span className="font-mono text-[11px] font-semibold text-sky-300 tabular-nums">
-                        CRR {m.runRate}
-                      </span>
+                      {m.runRate && m.runRate !== '—' && m.overs !== 'Live' && (
+                        <span className="font-mono text-[11px] font-semibold text-sky-300 tabular-nums">
+                          CRR {m.runRate}
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-slate-300">
                   <span className="truncate">
-                    {m.outcomeText || (m.venue ? formatVenue(m.venue) : 'View scorecard & squads')}
+                    {m.overs === 'Live'
+                      ? 'Live score updating every 10s'
+                      : m.outcomeText || (m.venue ? formatVenue(m.venue) : 'View scorecard & squads')}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-300 transition group-hover:translate-x-0.5" />
                 </div>

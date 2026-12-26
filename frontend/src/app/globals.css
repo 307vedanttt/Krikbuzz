@@ -56,6 +56,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (max-width: 1023px) {
   .mobile-nav-fade {
     -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
