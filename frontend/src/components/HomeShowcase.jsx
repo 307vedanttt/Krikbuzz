@@ -211,7 +211,7 @@ export function HomeShowcase({
       {/* 1. FULL-BLEED CINEMATIC STADIUM HERO (#top) — Zero splash gate, instant live data */}
       <section
         id="hero-top"
-        className="relative flex min-h-[82vh] w-full flex-col justify-between overflow-hidden bg-[#121B1D] text-[#F2F4F1]"
+        className="relative flex min-h-[calc(100vh-52px)] w-full flex-col justify-between overflow-hidden bg-[#121B1D] text-[#F2F4F1]"
       >
         <div className="absolute inset-0 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
