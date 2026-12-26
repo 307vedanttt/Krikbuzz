@@ -58,24 +58,33 @@ export function BrandMark({ className = 'h-8 w-8' }) {
 
 export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
   const markSize = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
-  const textCls = tone === 'light' ? 'text-[#111827]' : 'text-white';
-  const liveCls =
-    tone === 'light'
-      ? 'bg-[#007A53]/10 text-[#007A53]'
-      : 'bg-emerald-500/15 text-emerald-400';
-  const hindiCls = tone === 'light' ? 'text-[#D92D20]' : 'text-red-400';
+  const isLight = tone === 'light';
   return (
     <span className="inline-flex items-center gap-2.5">
       <BrandMark className={`${markSize} shrink-0`} />
       <span className="flex items-baseline gap-2">
-        <span className={`text-sm font-extrabold uppercase tracking-[0.12em] ${textCls}`}>
+        <span
+          className={`text-sm font-extrabold uppercase tracking-[0.14em] ${
+            isLight ? 'text-[#111827]' : 'text-white'
+          }`}
+        >
           Krikbuzz
         </span>
-        <span className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${liveCls}`}>
+        <span
+          className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
+            isLight
+              ? 'bg-[#0F5132]/10 text-[#0F5132]'
+              : 'bg-emerald-500/15 text-emerald-400'
+          }`}
+        >
           Live
         </span>
         {showHindi && (
-          <span className={`font-sans text-xs font-bold tracking-normal ${hindiCls}`}>
+          <span
+            className={`font-sans text-xs font-bold tracking-normal ${
+              isLight ? 'text-[#991B1B]' : 'text-red-400'
+            }`}
+          >
             क्रिकबज़
           </span>
         )}
