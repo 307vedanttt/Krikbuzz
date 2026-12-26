@@ -3,32 +3,26 @@ const config = {
   theme: {
     extend: {
       colors: {
-        // Core broadcast neutrals (used cleanly across Home & Match Centre)
-        void: '#070E1A',
-        obsidian: '#0B172A',
-        stadium: '#122038',
-        carbon: '#1B2D4B',
-        paper: '#F7F8FA',
-        rule: '#E2E7F0',
-        // Purpose-assigned cricket accents (never decorative spam)
-        brand: '#1E40AF',
-        'brand-bright': '#2563EB',
-        floodlight: '#10B981',
-        boundary: '#D97706',
+        void: '#0E1217',
+        obsidian: '#14191F',
+        stadium: '#1A1F27',
+        carbon: '#232933',
+        floodlight: '#AD1049',
+        boundary: '#B45309',
         wicket: '#DC2626',
-        telemetry: '#0284C7',
-        crimson: '#DC2626',
-        gold: '#D97706',
+        telemetry: '#4CC3D1',
+        crimson: '#AD1049',
+        gold: '#B45309',
       },
       fontFamily: {
-        display: ['var(--font-display)', 'Barlow Condensed', 'system-ui', 'sans-serif'],
-        sans: ['var(--font-sans)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'monospace'],
+        display: ['Sofia Sans Extra Condensed', 'Barlow Condensed', 'system-ui', 'sans-serif'],
+        sans: ['Sofia Sans', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       borderRadius: {
-        card: '12px',
-        bento: '16px',
-        tile: '12px',
+        card: '2px',
+        bento: '2px',
+        tile: '2px',
       },
       transitionTimingFunction: {
         expo: 'cubic-bezier(0.16, 1, 0.3, 1)',

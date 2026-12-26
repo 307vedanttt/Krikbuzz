@@ -996,16 +996,18 @@ export function MatchCentre() {
     }
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
-    return (<div ref={stageRef} className="min-h-screen w-full bg-[#0B172A] text-[#F8FAFC]">
+    return (<div ref={stageRef} className={studioView === 'home'
+            ? 'min-h-screen w-full bg-[#F2F4F1] text-[#14191F]'
+            : 'min-h-screen w-full bg-[#14191F] text-slate-100'}>
       <div className={studioView === 'home'
             ? 'w-full'
             : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
-      {/* Part 2: Precision 60px Broadcast Navigation Bar */}
+      {/* Sticky Editorial Top Navigation Bar */}
       <header className={studioView === 'home'
-            ? 'sticky top-0 z-30 flex min-h-[60px] w-full flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-[#0B172A] px-5 py-2.5 text-[#F8FAFC] sm:px-10'
-            : 'sticky top-0 z-30 mb-6 flex min-h-[60px] flex-wrap items-center justify-between gap-4 border-b border-white/[0.08] bg-[#0B172A] px-2 py-2.5'}>
+            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#14191F]/15 bg-[#F2F4F1] px-5 py-2.5 text-[#14191F] sm:px-10'
+            : 'bento-surface sticky top-3 z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-[2px] bg-[#14191F] px-4 py-2.5'}>
         <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
-          <BrandLogo size="md" tone="dark" />
+          <BrandLogo size="md" tone={studioView === 'home' ? 'light' : 'dark'} />
         </button>
 
         {/* Clean Underline Navigation */}
@@ -1023,9 +1025,13 @@ export function MatchCentre() {
             { id: 'players', label: 'Players' },
         ].map((v) => {
             const active = studioView === v.id;
-            return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-2 text-[13px] font-medium tracking-[0.01em] transition ${active
-                    ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#2563EB]'
-                    : 'text-slate-400 hover:text-white'}`}>
+            return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-1.5 text-[12.5px] font-semibold transition ${studioView === 'home'
+                    ? active
+                        ? 'text-[#14191F] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#AD1049]'
+                        : 'text-[#4B5563] hover:text-[#14191F]'
+                    : active
+                        ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#AD1049]'
+                        : 'text-zinc-400 hover:text-zinc-100'}`}>
                 {v.label}
               </button>);
         })}
@@ -1040,13 +1046,21 @@ export function MatchCentre() {
             title="Click to simulate an 8s network drop and verify missed-ball replay catch-up"
             role="status"
             aria-atomic="true"
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${wsStatus === 'live'
-            ? 'border-emerald-400/35 bg-emerald-500/10 text-emerald-300 hover:border-emerald-400/65'
-            : wsStatus === 'connecting'
-                ? 'border-white/15 bg-white/[0.04] text-slate-300'
-                : wsStatus === 'dropped'
-                    ? 'border-amber-500/40 bg-amber-500/10 text-amber-300'
-                    : 'border-red-500/40 bg-red-500/10 text-red-200'}`}
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${studioView === 'home'
+            ? wsStatus === 'live'
+                ? 'border-[#14191F]/25 bg-white text-[#14191F] hover:border-[#AD1049]'
+                : wsStatus === 'connecting'
+                    ? 'border-[#14191F]/15 bg-transparent text-[#4B5563]'
+                    : wsStatus === 'dropped'
+                        ? 'border-amber-700/35 bg-amber-50 text-amber-900'
+                        : 'border-[#AD1049]/40 bg-rose-50 text-[#AD1049]'
+            : wsStatus === 'live'
+                ? 'border-floodlight/40 bg-floodlight/10 text-floodlight hover:border-floodlight/75'
+                : wsStatus === 'connecting'
+                    ? 'border-white/15 bg-white/[0.04] text-slate-300'
+                    : wsStatus === 'dropped'
+                        ? 'border-boundary/40 bg-boundary/10 text-boundary'
+                        : 'border-wicket/40 bg-wicket/10 text-red-200'}`}
           >
             {wsStatus === 'live' ? (<Radio className="h-3 w-3 animate-pulse"/>) : (<WifiOff className="h-3 w-3"/>)}
             <span className="hidden sm:inline">
@@ -1060,9 +1074,13 @@ export function MatchCentre() {
             </span>
           </button>
 
-          <button type="button" onClick={() => void handleToggleWicketAlerts()} aria-label="Toggle wicket alerts" title="Enable browser push notifications for live wickets" className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${wicketAlerts
-            ? 'border-[#DC2626]/50 bg-[#DC2626]/15 text-red-200'
-            : 'border-white/10 bg-white/[0.04] text-[#94A39B] hover:border-white/25 hover:text-[#F4F6F4]'}`}>
+          <button type="button" onClick={() => void handleToggleWicketAlerts()} aria-label="Toggle wicket alerts" title="Enable browser push notifications for live wickets" className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${studioView === 'home'
+            ? wicketAlerts
+                ? 'border-[#991B1B]/40 bg-red-50 text-[#991B1B]'
+                : 'border-[#E2E0D8] bg-[#F6F5F0] text-[#4B5563] hover:text-[#111827]'
+            : wicketAlerts
+                ? 'border-wicket/50 bg-wicket/15 text-red-200'
+                : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'}`}>
             {wicketAlerts ? <Bell className="h-3.5 w-3.5"/> : <BellOff className="h-3.5 w-3.5"/>}
           </button>
 
@@ -1076,7 +1094,7 @@ export function MatchCentre() {
               <button type="button" onClick={handleLogout} aria-label="Sign out" title="Sign out" className={`rounded-full p-1 ${studioView === 'home' ? 'text-[#6B7280] hover:bg-black/5 hover:text-[#111827]' : 'text-slate-400 hover:bg-white/10 hover:text-white'}`}>
                 <LogOut className="h-3.5 w-3.5"/>
               </button>
-            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#1D4ED8]">
+            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition ${studioView === 'home' ? 'rounded-[2px] bg-[#14191F] text-[#F2F4F1] hover:bg-[#AD1049]' : 'rounded-lg bg-white text-[#0F1215] hover:bg-zinc-200'}`}>
               <LogIn className="h-3.5 w-3.5"/>
               Sign In
             </button>)}
@@ -1275,9 +1293,9 @@ export function MatchCentre() {
                                 setMobileTab(tab.id);
                             }
                         }} className={`inline-flex shrink-0 items-center gap-2 border-b-2 pb-3 text-xs font-bold uppercase tracking-wider transition sm:text-[13px] ${active
-                            ? 'border-[#2563EB] text-white'
+                            ? 'border-floodlight text-white'
                             : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
-                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#60A5FA]' : ''}`}/>
+                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-floodlight' : ''}`}/>
                   {tab.label}
                 </button>);
                 })}
@@ -1316,9 +1334,9 @@ export function MatchCentre() {
                     const Icon = t.icon;
                     const active = arenaTab === t.id;
                     return (<button key={t.id} type="button" aria-pressed={active} onClick={() => setArenaTab(t.id)} className={`inline-flex flex-1 items-center justify-center gap-1.5 border-b-2 pb-3 text-[11px] font-bold uppercase tracking-wider transition ${active
-                            ? 'border-[#2563EB] text-white'
+                            ? 'border-floodlight text-white'
                             : 'border-transparent text-slate-400 hover:text-slate-200'}`}>
-                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-[#60A5FA]' : ''}`}/>
+                  <Icon className={`h-3.5 w-3.5 ${active ? 'text-floodlight' : ''}`}/>
                   {t.label}
                 </button>);
                 })}

@@ -4,31 +4,23 @@
 
 :root {
   color-scheme: dark;
-  --kb-navy: #0b172a;
-  --kb-navy-elevated: #122038;
-  --kb-paper: #f7f8fa;
-  --kb-rule: #e2e7f0;
-  --kb-cobalt: #1e40af;
-  --kb-turf: #059669;
-  --kb-crimson: #dc2626;
-  --kb-saffron: #d97706;
   --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 }
 
 html {
-  scroll-padding-top: 72px;
+  scroll-padding-top: 88px;
 }
 
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #10b981;
   outline-offset: 2px;
 }
 
 body {
-  background-color: #0b172a;
-  color: #f8fafc;
+  background-color: #f2f4f1;
+  color: #14191f;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -45,16 +37,30 @@ body {
   font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
 }
 
-/* Subtle mowed-turf diagonal lawn stripes for the cricket outfield band */
-.turf-stripes {
-  background-color: #0a3b28;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 64px,
-    transparent 64px,
-    transparent 128px
-  );
+/* Subtle concentric topographic/boundary arc texture for colored editorial bands */
+.topo-arcs {
+  position: relative;
+  overflow: hidden;
+}
+
+.topo-arcs::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% -20% -20%;
+  pointer-events: none;
+  background-image:
+    repeating-radial-gradient(
+      circle at 12% 18%,
+      transparent 0px,
+      transparent 68px,
+      rgba(247, 243, 234, 0.065) 68px,
+      rgba(247, 243, 234, 0.065) 69px
+    );
+}
+
+.topo-arcs > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Tailored thin neutral scrollbars */
@@ -101,12 +107,12 @@ body {
   }
 }
 
-/* Clean matte broadcast surface for dark match workspace */
+/* Matte dark surface for live match tools */
 .bento-surface {
   position: relative;
-  background-color: #122038;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 2px 10px -4px rgba(4, 10, 22, 0.45);
+  background-color: #14181e;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
 }
 
 .bento-spotlight > :not(.absolute) {
