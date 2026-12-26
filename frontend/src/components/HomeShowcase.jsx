@@ -221,8 +221,8 @@ export function HomeShowcase({
             alt="International cricket stadium illuminated under floodlights"
             className="h-full w-full object-cover object-center will-change-transform"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#121B1D]/90 via-[#121B1D]/45 to-[#121B1D]/25" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121B1D]/88 via-transparent to-[#121B1D]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0E1517]/95 via-[#0E1517]/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0E1517]/90 via-transparent to-[#0E1517]/50" />
         </div>
 
         {/* Quiet Corner Disclaimers / Mission Telemetry */}
@@ -246,10 +246,9 @@ export function HomeShowcase({
               <br />
               Every seat.
             </h1>
-            <p className="mt-5 max-w-[440px] text-[15px] leading-[1.6] text-zinc-200/90">
-              Every delivery lands across every open screen in milliseconds, catches up
-              in exact order after a dropped connection, and pairs live scoring with an
-              interactive 3D Wagon Wheel and grounded match Q&amp;A.
+            <p className="mt-5 max-w-[430px] text-[15px] leading-[1.6] text-zinc-200/95">
+              Sub-second live scorecards, gapless reconnect replay, interactive 3D
+              shot charts, audio commentary, and grounded match Q&amp;A.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -277,7 +276,7 @@ export function HomeShowcase({
             <button
               type="button"
               onClick={() => onEnterView('centre', featuredMatch.id)}
-              className="group w-full max-w-[360px] rounded-[2px] border border-white/25 bg-[#121B1D]/92 p-5 text-left transition hover:border-[#F7F3EA]"
+              className="group w-full max-w-[356px] rounded-[2px] border border-white/20 bg-[#0E1517]/90 p-5 text-left shadow-2xl transition hover:border-[#F7F3EA]"
             >
               <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.2em]">
                 <span className={featuredMatch.status === 'active' ? 'text-[#4CC3D1]' : 'text-zinc-300'}>
@@ -304,7 +303,7 @@ export function HomeShowcase({
         </div>
 
         {/* Minimal 6-Chapter Bottom Scrubber */}
-        <div className="relative z-10 w-full border-t border-white/15 bg-[#121B1D]/85">
+        <div className="relative z-10 w-full border-t border-white/15 bg-[#0E1517]">
           <div className="no-scrollbar mx-auto flex w-full max-w-[1440px] items-center overflow-x-auto px-5 sm:px-10">
             {CHAPTERS.map((ch) => {
               const active = activeChapter === ch.id;
