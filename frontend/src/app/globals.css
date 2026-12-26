@@ -19,8 +19,8 @@ html {
 }
 
 body {
-  background-color: #f2f4f1;
-  color: #14191f;
+  background-color: #faf9f6;
+  color: #0d1f18;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -37,30 +37,16 @@ body {
   font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', ui-sans-serif, sans-serif;
 }
 
-/* Subtle concentric topographic/boundary arc texture for colored editorial bands */
-.topo-arcs {
-  position: relative;
-  overflow: hidden;
-}
-
-.topo-arcs::before {
-  content: '';
-  position: absolute;
-  inset: -40% -20% -20% -20%;
-  pointer-events: none;
-  background-image:
-    repeating-radial-gradient(
-      circle at 12% 18%,
-      transparent 0px,
-      transparent 68px,
-      rgba(247, 243, 234, 0.065) 68px,
-      rgba(247, 243, 234, 0.065) 69px
-    );
-}
-
-.topo-arcs > * {
-  position: relative;
-  z-index: 1;
+/* Subtle mowed-turf diagonal lawn stripes for the cricket outfield band */
+.turf-stripes {
+  background-color: #0a3b28;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 64px,
+    transparent 64px,
+    transparent 128px
+  );
 }
 
 /* Tailored thin neutral scrollbars */

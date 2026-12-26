@@ -65,7 +65,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
       <span className="flex items-baseline gap-2">
         <span
           className={`font-editorial text-xl font-extrabold uppercase leading-none tracking-[0.06em] ${
-            isLight ? 'text-[#14191F]' : 'text-white'
+            isLight ? 'text-[#0D1F18]' : 'text-white'
           }`}
         >
           Krikbuzz
@@ -73,7 +73,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
         {showHindi && (
           <span
             className={`font-hindi text-xs font-semibold leading-none ${
-              isLight ? 'text-[#AD1049]' : 'text-rose-400'
+              isLight ? 'text-[#C81E2E]' : 'text-emerald-300'
             }`}
           >
             क्रिकबज़
