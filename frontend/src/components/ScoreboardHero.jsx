@@ -148,24 +148,24 @@ export function ScoreboardHero({ match, recentBalls, latestBall, isAdmin, audioE
                 : `INN ${match.innings} · ${match.format}`}
             </span>
 
-            <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-slate-300">
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-[#94A39B]">
               {match.source === 'simulated'
-            ? 'SIMULATED DEMO'
+            ? 'SIM'
             : match.id.startsWith('cricapi-')
                 ? 'CRICAPI'
                 : match.source === 'cricsheet'
-                    ? 'CRICSHEET'
+                    ? 'ARCHIVE'
                     : match.source === 'cricinfo-rss'
-                        ? 'ESPNCRICINFO'
+                        ? 'RSS'
                         : 'SCORER'}
             </span>
 
-            {match.eventName && (<span className="max-w-[240px] truncate text-[11px] font-semibold text-slate-300">
+            {match.eventName && (<span className="text-[11px] font-medium text-[#F4F6F4]/80">
                 {match.eventName}
               </span>)}
 
-            <span className="inline-flex min-w-0 max-w-[260px] items-center gap-1 text-[11px] text-slate-400">
-              <MapPin className="h-3 w-3 shrink-0 text-slate-500"/>
+            <span className="inline-flex min-w-0 items-center gap-1 text-[11px] text-[#94A39B]">
+              <MapPin className="h-3 w-3 shrink-0"/>
               <span className="truncate">{formatVenue(match.venue)}</span>
             </span>
 

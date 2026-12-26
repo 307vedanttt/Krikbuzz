@@ -3,15 +3,15 @@ const config = {
     theme: {
         extend: {
             colors: {
-                void: '#050F0B',
-                obsidian: '#07140F',
-                stadium: '#0C1F17',
-                carbon: '#132D22',
+                void: '#060C0A',
+                obsidian: '#09110E',
+                stadium: '#101B16',
+                carbon: '#16251F',
                 floodlight: '#10B981',
                 boundary: '#D97706',
-                wicket: '#C81E2E',
+                wicket: '#DC2626',
                 telemetry: '#38BDF8',
-                crimson: '#C81E2E',
+                crimson: '#DC2626',
                 gold: '#D97706',
             },
             fontFamily: {
