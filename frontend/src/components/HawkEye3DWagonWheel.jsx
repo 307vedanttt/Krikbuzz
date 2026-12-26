@@ -20,7 +20,7 @@ function getBroadcastShotColor(runs) {
         return { color: '#F8FAFC', glow: 'rgba(248,250,252,0.7)' }; // White 2s
     return { color: '#FACC15', glow: 'rgba(250,204,21,0.75)' }; // Yellow 1s
 }
-export function HawkEye3DWagonWheel({ balls, activeZone, shotFilter, onSelectShot, selectedSeq, }) {
+export function HawkEye3DWagonWheel({ balls, activeZone, shotFilter, onSelectShot, selectedSeq, editorial = false, }) {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
     const [preset, setPreset] = useState('broadcast');
@@ -504,9 +504,13 @@ export function HawkEye3DWagonWheel({ balls, activeZone, shotFilter, onSelectSho
             { id: 'broadcast', label: 'Broadcast 3D' },
             { id: 'aerial', label: 'Aerial' },
             { id: 'top', label: 'Top-Down' },
-        ].map((c) => (<button key={c.id} type="button" onClick={() => applyPreset(c.id)} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold transition ${preset === c.id
-                ? 'border-floodlight bg-floodlight text-void'
-                : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'}`}>
+        ].map((c) => (<button key={c.id} type="button" onClick={() => applyPreset(c.id)} className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap border px-2.5 py-1 font-mono text-[10px] font-bold transition ${editorial ? 'rounded-[2px]' : 'rounded-full'} ${preset === c.id
+                ? editorial
+                    ? 'border-[#AD1049] bg-[#AD1049] text-white'
+                    : 'border-floodlight bg-floodlight text-void'
+                : editorial
+                    ? 'border-white/20 bg-white/[0.06] text-slate-200 hover:border-white/45 hover:text-white'
+                    : 'border-white/10 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'}`}>
               <Camera className="h-3 w-3"/>
               {c.label}
             </button>))}
@@ -527,7 +531,7 @@ export function HawkEye3DWagonWheel({ balls, activeZone, shotFilter, onSelectSho
       </div>
 
       {/* 3D canvas viewport */}
-      <div ref={containerRef} className="relative overflow-hidden rounded-2xl border border-floodlight/20 bg-void shadow-[0_24px_60px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)]">
+      <div ref={containerRef} className={`relative overflow-hidden border bg-void shadow-[0_24px_60px_-24px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.06)] ${editorial ? 'rounded-none border-white/15' : 'rounded-2xl border-floodlight/20'}`}>
         <canvas ref={canvasRef} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp} onClick={() => {
             if (shots3D.length > 0 && onSelectShot) {
                 const latest = shots3D[shots3D.length - 1];

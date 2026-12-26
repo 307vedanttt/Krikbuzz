@@ -531,6 +531,7 @@ export function HomeShowcase({
                   balls={previewBalls}
                   activeZone={null}
                   shotFilter={shotFilter}
+                  editorial
                 />
               </div>
 
@@ -749,33 +750,48 @@ export function HomeShowcase({
 
       {/* 7. FULL-BLEED SIGNAL CRIMSON FINALE CTA (#band-cta) */}
       <section id="band-cta" className="w-full bg-[#AD1049] py-20 text-[#F7F3EA] sm:py-24">
-        <div data-editorial-lift className="mx-auto w-full max-w-[1440px] px-5 sm:px-10">
-          <h2 className="font-editorial max-w-3xl text-5xl font-extrabold leading-[0.94] sm:text-7xl">
-            Sixty seconds. One live ball. Follow it.
-          </h2>
+        <div data-editorial-lift className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-12 px-5 sm:px-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-editorial max-w-3xl text-5xl font-extrabold leading-[0.94] sm:text-7xl">
+              Sixty seconds. One live ball. Follow it.
+            </h2>
 
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => onEnterView('centre', hasDemoSim ? 'demo' : featuredMatch?.id)}
-              className="inline-flex items-center gap-2 rounded-[2px] bg-[#F7F3EA] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#AD1049] transition hover:bg-white"
-            >
-              Open Match Centre <ArrowUpRight className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={() => onEnterView('squads', featuredMatch?.id)}
-              className="rounded-[2px] border border-[#F7F3EA]/60 px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7F3EA] transition hover:bg-white/10"
-            >
-              Squads
-            </button>
-            <button
-              type="button"
-              onClick={() => onEnterView('players')}
-              className="rounded-[2px] border border-[#F7F3EA]/60 px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7F3EA] transition hover:bg-white/10"
-            >
-              Players
-            </button>
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onEnterView('centre', hasDemoSim ? 'demo' : featuredMatch?.id)}
+                className="inline-flex items-center gap-2 rounded-[2px] bg-[#F7F3EA] px-6 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#AD1049] transition hover:bg-white"
+              >
+                Open Match Centre <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onEnterView('squads', featuredMatch?.id)}
+                className="rounded-[2px] border border-[#F7F3EA]/60 px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7F3EA] transition hover:bg-white/10"
+              >
+                Squads
+              </button>
+              <button
+                type="button"
+                onClick={() => onEnterView('players')}
+                className="rounded-[2px] border border-[#F7F3EA]/60 px-5 py-3.5 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#F7F3EA] transition hover:bg-white/10"
+              >
+                Players
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:col-span-5 lg:grid-cols-1 lg:gap-4">
+            {[
+              { n: '01', text: 'Open the live feed and watch deliveries arrive with 3D shot plots.' },
+              { n: '02', text: 'Click the live status pill to simulate a drop and replay missed balls.' },
+              { n: '03', text: 'Predict an over, test chat moderation, and ask the match anything.' },
+            ].map((s) => (
+              <div key={s.n} className="flex gap-4 border-t border-[#F7F3EA]/35 pt-3">
+                <span className="font-mono text-[11px] font-bold text-[#F7F3EA]/75">{s.n}</span>
+                <p className="text-sm leading-snug text-[#F7F3EA]/95">{s.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
