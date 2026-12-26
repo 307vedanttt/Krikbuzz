@@ -997,14 +997,14 @@ export function MatchCentre() {
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
     return (<div ref={stageRef} className={studioView === 'home'
-            ? 'min-h-screen w-full bg-[#F6F5F0] text-[#111827]'
+            ? 'min-h-screen w-full bg-[#F4F6FB] text-[#0F172A]'
             : 'min-h-screen w-full bg-[#0F1215] text-slate-100'}>
       <div className={studioView === 'home'
             ? 'w-full'
             : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
       {/* Sticky Top Navigation Bar */}
       <header className={studioView === 'home'
-            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#E2E0D8] bg-white/95 px-4 py-3 text-[#111827] backdrop-blur-md sm:px-8'
+            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#DCE3F0] bg-white/95 px-4 py-3 text-[#0F172A] backdrop-blur-md sm:px-8'
             : 'bento-surface sticky top-3 z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5'}>
         <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
           <BrandLogo size="md" tone={studioView === 'home' ? 'light' : 'dark'} />
@@ -1027,8 +1027,8 @@ export function MatchCentre() {
             const active = studioView === v.id;
             return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-1.5 text-[12.5px] font-semibold transition ${studioView === 'home'
                     ? active
-                        ? 'text-[#0F5132] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#0F5132]'
-                        : 'text-[#4B5563] hover:text-[#111827]'
+                        ? 'text-[#1D4ED8] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#1D4ED8]'
+                        : 'text-[#475569] hover:text-[#0F172A]'
                     : active
                         ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-emerald-400'
                         : 'text-zinc-400 hover:text-zinc-100'}`}>
@@ -1048,9 +1048,9 @@ export function MatchCentre() {
             aria-atomic="true"
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${studioView === 'home'
             ? wsStatus === 'live'
-                ? 'border-[#0F5132]/30 bg-[#0F5132]/8 text-[#0F5132] hover:border-[#0F5132]/60'
+                ? 'border-[#059669]/35 bg-[#ECFDF5] text-[#047857] hover:border-[#059669]/65'
                 : wsStatus === 'connecting'
-                    ? 'border-[#E2E0D8] bg-[#F6F5F0] text-[#4B5563]'
+                    ? 'border-[#DCE3F0] bg-[#F4F6FB] text-[#475569]'
                     : wsStatus === 'dropped'
                         ? 'border-amber-600/30 bg-amber-50 text-amber-800'
                         : 'border-red-600/30 bg-red-50 text-red-800'
@@ -1094,7 +1094,7 @@ export function MatchCentre() {
               <button type="button" onClick={handleLogout} aria-label="Sign out" title="Sign out" className={`rounded-full p-1 ${studioView === 'home' ? 'text-[#6B7280] hover:bg-black/5 hover:text-[#111827]' : 'text-slate-400 hover:bg-white/10 hover:text-white'}`}>
                 <LogOut className="h-3.5 w-3.5"/>
               </button>
-            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${studioView === 'home' ? 'bg-[#0F5132] text-white hover:bg-[#0B3D26]' : 'bg-white text-[#0F1215] hover:bg-zinc-200'}`}>
+            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${studioView === 'home' ? 'bg-[#1D4ED8] text-white hover:bg-[#1E40AF]' : 'bg-white text-[#0F1215] hover:bg-zinc-200'}`}>
               <LogIn className="h-3.5 w-3.5"/>
               Sign In
             </button>)}

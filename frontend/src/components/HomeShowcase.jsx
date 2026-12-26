@@ -118,20 +118,20 @@ export function HomeShowcase({
   const [fTeamA, fTeamB] = splitTeams(featuredMatch?.title || '');
 
   return (
-    <div ref={rootRef} className="w-full overflow-x-clip bg-[#F6F5F0] text-[#111827]">
-      {/* 0. QUIET, CLEAN LIVE SCORE STRIP */}
-      <div className="w-full border-b border-[#E2E0D8] bg-white">
+    <div ref={rootRef} className="w-full overflow-x-clip bg-[#F4F6FB] text-[#0F172A]">
+      {/* 0. LIVE SCORE STRIP */}
+      <div className="w-full border-b border-[#DCE3F0] bg-white">
         <div className="no-scrollbar mx-auto flex w-full max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-8">
-          <span className="shrink-0 pr-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#6B7280]">
+          <span className="shrink-0 rounded bg-[#1D4ED8] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white">
             Scores
           </span>
           {hasDemoSim && (
             <button
               type="button"
               onClick={() => onEnterView('centre', 'demo')}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#0F5132]/30 bg-[#0F5132]/[0.06] px-3 py-1 text-xs font-medium text-[#0F5132] transition hover:bg-[#0F5132]/10"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#059669]/35 bg-[#ECFDF5] px-3 py-1 text-xs font-semibold text-[#047857] transition hover:border-[#059669]"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-[#0F5132]" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#059669]" />
               <span>Live Sim · CSK vs MI</span>
             </button>
           )}
@@ -140,18 +140,18 @@ export function HomeShowcase({
               key={m.id}
               type="button"
               onClick={() => onEnterView('centre', m.id)}
-              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#E2E0D8] bg-[#F6F5F0] px-3 py-1 text-xs text-[#374151] transition hover:border-[#0F5132]/40 hover:text-[#111827]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#DCE3F0] bg-[#F8FAFC] px-3 py-1 text-xs text-[#334155] transition hover:border-[#1D4ED8]/45 hover:bg-white hover:text-[#0F172A]"
             >
               <span
                 className={`font-mono text-[9.5px] font-bold ${
-                  m.status === 'active' ? 'text-[#0F5132]' : 'text-[#991B1B]'
+                  m.status === 'active' ? 'text-[#059669]' : 'text-[#EA580C]'
                 }`}
               >
                 {m.status === 'active' ? 'LIVE' : m.status === 'completed' ? 'FINAL' : 'NEXT'}
               </span>
               <span className="max-w-[180px] truncate font-medium">{m.title}</span>
               {m.status !== 'upcoming' && (
-                <span className="font-mono text-[11px] font-semibold text-[#111827] tabular-nums">
+                <span className="font-mono text-[11px] font-bold text-[#0F172A] tabular-nums">
                   {m.runs}/{m.wickets}
                 </span>
               )}
@@ -196,7 +196,7 @@ export function HomeShowcase({
                 <button
                   type="button"
                   onClick={() => onEnterView('centre', featuredMatch?.id)}
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#111827] transition hover:bg-[#F6F5F0]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2563EB]"
                 >
                   Open Match Centre <ArrowUpRight className="h-4 w-4" />
                 </button>
@@ -234,14 +234,14 @@ export function HomeShowcase({
                   <span
                     className={
                       featuredMatch.status === 'active'
-                        ? 'text-[#0F5132]'
-                        : 'text-[#991B1B]'
+                        ? 'text-[#059669]'
+                        : 'text-[#EA580C]'
                     }
                   >
                     {featuredMatch.status === 'active' ? 'Live' : 'Final'} ·{' '}
                     {featuredMatch.format}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[#6B7280] group-hover:text-[#0F5132]">
+                  <span className="inline-flex items-center gap-1 text-[#64748B] group-hover:text-[#1D4ED8]">
                     Scorecard <ArrowRight className="h-3 w-3" />
                   </span>
                 </div>
@@ -273,17 +273,17 @@ export function HomeShowcase({
 
       {/* 2. CLEAN WHITE MATCH CARDS GRID */}
       <section className="mx-auto w-full max-w-[1440px] px-4 py-12 sm:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#E2E0D8] pb-4">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE3F0] pb-4">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-[#111827]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
               Matches
             </h2>
-            <p className="mt-1 text-sm text-[#4B5563]">
+            <p className="mt-1 text-sm text-[#475569]">
               Live fixtures and full archived scorecards.
             </p>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-[#E2E0D8] bg-white p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-[#DCE3F0] bg-white p-1">
             {[
               { id: 'all', label: 'All' },
               { id: 'live', label: 'Live' },
@@ -295,8 +295,8 @@ export function HomeShowcase({
                 onClick={() => setMatchFilter(tab.id)}
                 className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
                   matchFilter === tab.id
-                    ? 'bg-[#0F5132] text-white'
-                    : 'text-[#4B5563] hover:text-[#111827]'
+                    ? 'bg-[#1D4ED8] text-white'
+                    : 'text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {tab.label}
@@ -310,15 +310,16 @@ export function HomeShowcase({
             <button
               type="button"
               onClick={() => onEnterView('centre', 'demo')}
-              className="group flex flex-col justify-between rounded-xl border border-[#0F5132]/30 bg-white p-5 text-left shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition hover:border-[#0F5132]"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#059669]/35 bg-white p-5 text-left shadow-[0_2px_8px_rgba(15,23,42,0.05)] transition hover:-translate-y-0.5 hover:border-[#059669]"
             >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#059669]" />
               <div>
                 <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                  <span className="inline-flex items-center gap-1.5 text-[#0F5132]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#0F5132]" />
+                  <span className="inline-flex items-center gap-1.5 text-[#059669]">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#059669]" />
                     Live Sim · T20
                   </span>
-                  <span className="font-mono text-[10px] font-normal text-[#6B7280]">
+                  <span className="font-mono text-[10px] font-normal text-[#64748B]">
                     Every 2.5s
                   </span>
                 </div>
@@ -330,7 +331,7 @@ export function HomeShowcase({
                   >
                     CSK
                   </span>
-                  <p className="text-sm font-semibold text-[#111827] group-hover:text-[#0F5132]">
+                  <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#059669]">
                     Chennai Titans vs Mumbai Strikers
                   </p>
                   <span
@@ -342,9 +343,9 @@ export function HomeShowcase({
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center justify-between border-t border-[#ECEAE3] pt-3 text-xs text-[#4B5563]">
+              <div className="mt-5 flex items-center justify-between border-t border-[#E8EDF5] pt-3 text-xs text-[#475569]">
                 <span>Always-on demo match</span>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#0F5132]">
+                <span className="inline-flex items-center gap-1 font-semibold text-[#059669]">
                   Watch <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
@@ -361,25 +362,32 @@ export function HomeShowcase({
                 key={m.id}
                 type="button"
                 onClick={() => onEnterView('centre', m.id)}
-                className="group flex flex-col justify-between rounded-xl border border-[#E2E0D8] bg-white p-5 text-left shadow-[0_1px_3px_rgba(17,24,39,0.04)] transition hover:border-[#0F5132]/60"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCE3F0] bg-white p-5 text-left shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-[#1D4ED8]/55"
               >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[3px]"
+                  style={{
+                    backgroundColor: isLive ? '#059669' : styleA.hex,
+                  }}
+                />
                 <div>
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
                     <span
                       className={
                         isLive
-                          ? 'inline-flex items-center gap-1.5 text-[#0F5132]'
+                          ? 'inline-flex items-center gap-1.5 text-[#059669]'
                           : m.status === 'completed'
-                          ? 'text-[#991B1B]'
-                          : 'text-[#4B5563]'
+                          ? 'text-[#EA580C]'
+                          : 'text-[#1D4ED8]'
                       }
                     >
-                      {isLive && <span className="h-1.5 w-1.5 rounded-full bg-[#0F5132]" />}
+                      {isLive && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#059669]" />}
                       {isLive ? 'Live' : m.status === 'completed' ? 'Final' : 'Upcoming'} ·{' '}
                       {m.format}
                     </span>
                     {m.matchDate && (
-                      <span className="font-mono text-[10px] font-normal text-[#6B7280]">
+                      <span className="font-mono text-[10px] font-normal text-[#64748B]">
                         {m.matchDate}
                       </span>
                     )}
@@ -392,7 +400,7 @@ export function HomeShowcase({
                     >
                       {styleA.code}
                     </span>
-                    <p className="line-clamp-1 text-sm font-semibold text-[#111827] group-hover:text-[#0F5132]">
+                    <p className="line-clamp-1 text-sm font-semibold text-[#0F172A] group-hover:text-[#1D4ED8]">
                       {m.title}
                     </p>
                     {tB && (
@@ -407,16 +415,16 @@ export function HomeShowcase({
 
                   {m.status !== 'upcoming' && (
                     <div className="mt-3.5 flex items-baseline justify-between">
-                      <p className="font-display text-4xl font-extrabold leading-none text-[#111827] tabular-nums">
+                      <p className="font-display text-4xl font-extrabold leading-none text-[#0F172A] tabular-nums">
                         {m.runs}/{m.wickets}{' '}
                         {m.overs !== 'Live' && (
-                          <span className="font-mono text-xs font-normal text-[#6B7280]">
+                          <span className="font-mono text-xs font-normal text-[#64748B]">
                             ({m.overs} ov)
                           </span>
                         )}
                       </p>
                       {m.runRate && m.runRate !== '—' && m.overs !== 'Live' && (
-                        <span className="font-mono text-[11px] text-[#4B5563] tabular-nums">
+                        <span className="font-mono text-[11px] font-medium text-[#1D4ED8] tabular-nums">
                           CRR {m.runRate}
                         </span>
                       )}
@@ -424,7 +432,7 @@ export function HomeShowcase({
                   )}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#ECEAE3] pt-3 text-xs text-[#4B5563]">
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#E8EDF5] pt-3 text-xs text-[#475569]">
                   <span className="truncate">
                     {m.status === 'active' && m.overs === 'Live'
                       ? 'Live score updating every 10s'
@@ -432,7 +440,7 @@ export function HomeShowcase({
                       ? (m.venue ? formatVenue(m.venue) : 'Upcoming fixture')
                       : m.outcomeText || (m.venue ? formatVenue(m.venue) : 'View scorecard')}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6B7280] transition group-hover:translate-x-0.5 group-hover:text-[#0F5132]" />
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#64748B] transition group-hover:translate-x-0.5 group-hover:text-[#1D4ED8]" />
                 </div>
               </button>
             );
@@ -463,82 +471,88 @@ export function HomeShowcase({
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Run Scorers */}
-            <div className="rounded-xl border border-[#E2E0D8] bg-white p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
-              <div className="mb-3 flex items-center justify-between border-b border-[#ECEAE3] pb-2.5">
-                <h3 className="text-sm font-bold text-[#111827]">Most Runs</h3>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  Runs · SR
-                </span>
-              </div>
-              <div className="divide-y divide-[#ECEAE3]">
-                {topBatters.map((p) => (
-                  <button
-                    key={p.name}
-                    type="button"
-                    onClick={() => onSelectPlayer(p.name)}
-                    className="flex w-full items-center justify-between gap-3 py-3 text-left transition hover:bg-[#F6F5F0]/70"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#991B1B]/10 font-mono text-[11px] font-bold text-[#991B1B]">
-                        {getPlayerInitials(p.name)}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#111827]">{p.name}</p>
-                        <p className="truncate text-xs text-[#6B7280]">
-                          {p.teams?.[0] || 'XI'} · {p.matches} mat · HS {p.highScore}
+            <div className="overflow-hidden rounded-xl border border-[#DCE3F0] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
+              <div className="h-1.5 w-full bg-[#EA580C]" />
+              <div className="p-5">
+                <div className="mb-3 flex items-center justify-between border-b border-[#E8EDF5] pb-2.5">
+                  <h3 className="text-sm font-bold text-[#0F172A]">Most Runs</h3>
+                  <span className="rounded bg-[#FFF7ED] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">
+                    Runs · SR
+                  </span>
+                </div>
+                <div className="divide-y divide-[#E8EDF5]">
+                  {topBatters.map((p) => (
+                    <button
+                      key={p.name}
+                      type="button"
+                      onClick={() => onSelectPlayer(p.name)}
+                      className="flex w-full items-center justify-between gap-3 py-3 text-left transition hover:bg-[#F4F6FB]/70"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EA580C]/15 font-mono text-[11px] font-bold text-[#C2410C]">
+                          {getPlayerInitials(p.name)}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#0F172A]">{p.name}</p>
+                          <p className="truncate text-xs text-[#64748B]">
+                            {p.teams?.[0] || 'XI'} · {p.matches} mat · HS {p.highScore}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="font-display text-3xl font-extrabold leading-none text-[#EA580C] tabular-nums">
+                          {p.runs}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-[#64748B] tabular-nums">
+                          SR {p.strikeRate}
                         </p>
                       </div>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-display text-3xl font-extrabold leading-none text-[#111827] tabular-nums">
-                        {p.runs}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] tabular-nums">
-                        SR {p.strikeRate}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
             {/* Wicket Takers */}
-            <div className="rounded-xl border border-[#E2E0D8] bg-white p-5 shadow-[0_1px_3px_rgba(17,24,39,0.04)]">
-              <div className="mb-3 flex items-center justify-between border-b border-[#ECEAE3] pb-2.5">
-                <h3 className="text-sm font-bold text-[#111827]">Most Wickets</h3>
-                <span className="font-mono text-[10px] uppercase tracking-wider text-[#6B7280]">
-                  Wkts · Econ
-                </span>
-              </div>
-              <div className="divide-y divide-[#ECEAE3]">
-                {topBowlers.map((p) => (
-                  <button
-                    key={p.name}
-                    type="button"
-                    onClick={() => onSelectPlayer(p.name)}
-                    className="flex w-full items-center justify-between gap-3 py-3 text-left transition hover:bg-[#F6F5F0]/70"
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0F5132]/10 font-mono text-[11px] font-bold text-[#0F5132]">
-                        {getPlayerInitials(p.name)}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-[#111827]">{p.name}</p>
-                        <p className="truncate text-xs text-[#6B7280]">
-                          {p.teams?.[0] || 'XI'} · {p.matches} mat · {p.oversBowled} ov
+            <div className="overflow-hidden rounded-xl border border-[#DCE3F0] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]">
+              <div className="h-1.5 w-full bg-[#059669]" />
+              <div className="p-5">
+                <div className="mb-3 flex items-center justify-between border-b border-[#E8EDF5] pb-2.5">
+                  <h3 className="text-sm font-bold text-[#0F172A]">Most Wickets</h3>
+                  <span className="rounded bg-[#ECFDF5] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#059669]">
+                    Wkts · Econ
+                  </span>
+                </div>
+                <div className="divide-y divide-[#E8EDF5]">
+                  {topBowlers.map((p) => (
+                    <button
+                      key={p.name}
+                      type="button"
+                      onClick={() => onSelectPlayer(p.name)}
+                      className="flex w-full items-center justify-between gap-3 py-3 text-left transition hover:bg-[#F4F6FB]/70"
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#059669]/15 font-mono text-[11px] font-bold text-[#047857]">
+                          {getPlayerInitials(p.name)}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold text-[#0F172A]">{p.name}</p>
+                          <p className="truncate text-xs text-[#64748B]">
+                            {p.teams?.[0] || 'XI'} · {p.matches} mat · {p.oversBowled} ov
+                          </p>
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="font-display text-3xl font-extrabold leading-none text-[#059669] tabular-nums">
+                          {p.wickets}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-[#64748B] tabular-nums">
+                          Econ {p.economy}
                         </p>
                       </div>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-display text-3xl font-extrabold leading-none text-[#111827] tabular-nums">
-                        {p.wickets}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[#6B7280] tabular-nums">
-                        Econ {p.economy}
-                      </p>
-                    </div>
-                  </button>
-                ))}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -572,8 +586,8 @@ export function HomeShowcase({
                     onClick={() => setShotFilter(f.id)}
                     className={`rounded-md border px-3 py-1 text-xs font-semibold transition ${
                       shotFilter === f.id
-                        ? 'border-[#0F5132] bg-[#0F5132] text-white'
-                        : 'border-[#E2E0D8] text-[#4B5563] hover:border-[#0F5132]/50 hover:text-[#111827]'
+                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                        : 'border-[#DCE3F0] text-[#475569] hover:border-[#1D4ED8]/50 hover:text-[#0F172A]'
                     }`}
                   >
                     {f.label}
@@ -630,13 +644,13 @@ export function HomeShowcase({
                     <div key={zone} className="space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-medium text-[#111827]">{zone}</span>
-                        <span className="font-mono font-semibold text-[#0F5132] tabular-nums">
+                        <span className="font-mono font-semibold text-[#1D4ED8] tabular-nums">
                           {runs} runs
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#ECEAE3]">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8EDF5]">
                         <div
-                          className="h-full rounded-full bg-[#0F5132]"
+                          className="h-full rounded-full bg-[#1D4ED8]"
                           style={{
                             width: `${Math.round((runs / shotStats.maxZone) * 100)}%`,
                           }}
@@ -653,7 +667,7 @@ export function HomeShowcase({
               onClick={() =>
                 onEnterView('analytics', hasDemoSim ? 'demo' : featuredMatch?.id)
               }
-              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#111827] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0F5132]"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#1E40AF]"
             >
               Open Full Analytics <ArrowRight className="h-4 w-4" />
             </button>
@@ -665,10 +679,10 @@ export function HomeShowcase({
       <section className="mx-auto w-full max-w-[1440px] px-4 pb-12 pt-4 sm:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { icon: Activity, title: 'Ball-by-Ball & Audio', desc: 'Follow every delivery with highlights or full-match commentary.', action: 'Open feed', view: 'centre' },
-            { icon: Target, title: 'Over Predictions', desc: 'Pick the runs bucket before each over begins and climb the board.', action: 'Predict now', view: 'centre' },
-            { icon: BarChart3, title: 'Match Analytics', desc: 'Run-rate worm, over-by-over Manhattan chart, and phase splits.', action: 'View charts', view: 'analytics' },
-            { icon: Users, title: 'Fantasy XI & Exchange', desc: 'Build a matchday XI and explore live match-winner markets.', action: 'Open Fantasy XI', view: 'fantasy' },
+            { icon: Activity, title: 'Ball-by-Ball & Audio', desc: 'Follow every delivery with highlights or full-match commentary.', action: 'Open feed', view: 'centre', color: 'text-[#059669]', bg: 'bg-[#ECFDF5]' },
+            { icon: Target, title: 'Over Predictions', desc: 'Pick the runs bucket before each over begins and climb the board.', action: 'Predict now', view: 'centre', color: 'text-[#EA580C]', bg: 'bg-[#FFF7ED]' },
+            { icon: BarChart3, title: 'Match Analytics', desc: 'Run-rate worm, over-by-over Manhattan chart, and phase splits.', action: 'View charts', view: 'analytics', color: 'text-[#1D4ED8]', bg: 'bg-[#EFF6FF]' },
+            { icon: Users, title: 'Fantasy XI & Exchange', desc: 'Build a matchday XI and explore live match-winner markets.', action: 'Open Fantasy XI', view: 'fantasy', color: 'text-[#0284C7]', bg: 'bg-[#F0F9FF]' },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -676,14 +690,16 @@ export function HomeShowcase({
                 key={item.title}
                 type="button"
                 onClick={() => onEnterView(item.view, featuredMatch?.id)}
-                className="group flex flex-col justify-between rounded-xl border border-[#E2E0D8] bg-white p-5 text-left transition hover:border-[#0F5132]/60"
+                className="group flex flex-col justify-between rounded-xl border border-[#DCE3F0] bg-white p-5 text-left transition hover:-translate-y-0.5 hover:border-[#1D4ED8]/50"
               >
                 <div>
-                  <Icon className="h-4 w-4 text-[#0F5132]" />
-                  <h3 className="mt-3 text-sm font-bold text-[#111827]">{item.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">{item.desc}</p>
+                  <span className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${item.bg}`}>
+                    <Icon className={`h-4 w-4 ${item.color}`} />
+                  </span>
+                  <h3 className="mt-3 text-sm font-bold text-[#0F172A]">{item.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#475569]">{item.desc}</p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#0F5132]">
+                <span className={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${item.color}`}>
                   {item.action} <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                 </span>
               </button>

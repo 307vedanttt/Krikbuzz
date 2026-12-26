@@ -65,7 +65,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
       <span className="flex items-baseline gap-2">
         <span
           className={`text-sm font-extrabold uppercase tracking-[0.14em] ${
-            isLight ? 'text-[#111827]' : 'text-white'
+            isLight ? 'text-[#0F172A]' : 'text-white'
           }`}
         >
           Krikbuzz
@@ -73,7 +73,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
         <span
           className={`rounded px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${
             isLight
-              ? 'bg-[#0F5132]/10 text-[#0F5132]'
+              ? 'bg-[#1D4ED8]/10 text-[#1D4ED8]'
               : 'bg-emerald-500/15 text-emerald-400'
           }`}
         >
@@ -82,7 +82,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
         {showHindi && (
           <span
             className={`font-sans text-xs font-bold tracking-normal ${
-              isLight ? 'text-[#991B1B]' : 'text-red-400'
+              isLight ? 'text-[#EA580C]' : 'text-red-400'
             }`}
           >
             क्रिकबज़
