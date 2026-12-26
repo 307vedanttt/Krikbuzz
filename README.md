@@ -5,6 +5,8 @@ Real-time cricket match centre engineered for sub-second fan synchronization, lo
 - **Live Frontend (Vercel):** https://kribuzz.vercel.app
 - **Repository:** https://github.com/307vedanttt/Krikbuzz
 - **Demo Script:** [DEMO_SCRIPT.md](DEMO_SCRIPT.md)
+- **Architecture:** [ARCHITECTURE.md](ARCHITECTURE.md)
+- **Env Templates:** [backend/.env.example](backend/.env.example) · [frontend/.env.example](frontend/.env.example)
 
 ---
 
@@ -248,3 +250,16 @@ Before answering `POST /api/matches/:id/ask`, the backend computes exact batting
 1. **Single-node WebSocket fan-out & memory**: One Node process broadcasting JSON to 100k sockets saturates CPU, RAM, and file descriptors. Fix: horizontally scale stateless WS pods behind a load balancer using Redis Pub/Sub (`G1`), serializing each ball payload once per tick.
 2. **SQLite single-writer lock**: High concurrent chat/prediction writes at 100k-fan scale require Postgres (or partitioned write services) with indexed reads.
 3. **In-memory rate limiting & hot reads**: Move the chat/auth rate limiters to Redis so limits remain consistent across pods, and edge-cache read-heavy scorecard/leaderboard responses briefly.
+
+---
+
+## AI Usage Log
+
+Honest log of how AI tools were used while building **Krikbuzz Live**:
+
+- **Coding & Architecture Assistance**: Used Antigravity (AI coding assistant) for iterative scaffolding, TypeScript → JavaScript conversion, UI/UX layout refinements, production hardening (security headers, request metrics, auth rate limit, backup script, error boundary), and documentation drafting (`README.md`, `ARCHITECTURE.md`, `DEMO_SCRIPT.md`).
+- **Visual Assets**: Generated custom stadium hero backdrop imagery for the Home showcase.
+- **Runtime AI Features in the App**:
+  - Live commentary phrasing & "Ask the match" Q&A support any OpenAI-compatible LLM (`LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`), paired with deterministic, database-grounded fallbacks that compute every stat directly from SQLite and refuse unrecorded questions.
+  - Chat moderation checks messages before persistence/broadcast (`HTTP 422` on abusive content) with local keyword guardrails and optional LLM moderation.
+- **Human Verification**: All API contract tests (`5/5`), the `50`-client WebSocket load test (`3–4 ms` spread), SQLite backup script, frontend production build, git secret scan, and live Vercel deployment (`https://kribuzz.vercel.app`) were executed and verified directly.
