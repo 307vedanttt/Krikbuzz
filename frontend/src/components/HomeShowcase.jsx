@@ -184,104 +184,140 @@ export function HomeShowcase({
         style={{ transform: 'scaleX(0)' }}
       />
 
-      {/* ACT 1 — LIVE MATCHDAY STAGE (Floodlit stadium + LivePitchCanvas) */}
-      <section className="relative w-full overflow-hidden border-b border-white/[0.08] bg-[#060C0A]">
+      {/* ACT 1 — PART 3: CLEAN BROADCAST HERO (Real Match First, Zero Fake CSK/MI, Zero Blur Lag) */}
+      <section className="relative w-full overflow-hidden border-b border-white/[0.08] bg-[#0B172A]">
         <div className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/stadium-hero-real.jpg"
             alt="Packed cricket stadium under night floodlights"
-            className="h-full w-full object-cover object-center opacity-45"
+            className="h-full w-full object-cover object-center opacity-55"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#09110E]/96 via-[#09110E]/75 to-[#09110E]/55" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#09110E] via-transparent to-[#09110E]/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0B172A] via-[#0B172A]/82 to-[#0B172A]/35" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0B172A] via-transparent to-[#0B172A]/40" />
         </div>
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-end gap-10 px-5 pb-14 pt-14 sm:px-10 lg:grid-cols-12 lg:pb-16 lg:pt-20">
-          {/* Left 7 Cols — Clear Headline & Single Primary Action */}
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-16 sm:px-10 lg:grid-cols-12 lg:py-24">
+          {/* Left 7 Cols — Confident, Uncluttered Typography & Clear CTA */}
           <div className="lg:col-span-7">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#10B981]">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#DC2626]" />
-              {liveCount > 0
-                ? `${liveCount} live match ${liveCount === 1 ? 'feed' : 'feeds'} running`
-                : 'Live & archived match centre'}
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              {cleanMatches.length} real matches indexed · Live sync
             </p>
 
-            <h1 className="font-editorial mt-3 text-[3.9rem] font-extrabold leading-[0.9] tracking-[-0.015em] text-[#F4F6F4] sm:text-[5.2rem] lg:text-[6.2rem]">
-              Cricket,
+            <h1 className="font-display mt-4 text-[4rem] font-extrabold uppercase leading-[0.9] tracking-[-0.02em] text-white sm:text-[5.5rem] lg:text-[6.4rem]">
+              Every ball.
               <br />
-              ball by ball.
+              Every over.
             </h1>
 
-            <p className="mt-4 max-w-[460px] text-[15px] leading-relaxed text-[#94A39B]">
-              Sub-second scoreboards, ordered replay after any signal drop, interactive
-              3D shot charts, audio commentary, predictions, and moderated fan chat.
+            <p className="mt-5 max-w-[460px] text-[15.5px] leading-relaxed text-slate-300">
+              Real cricket scores, ball-by-ball archives, interactive 3D shot plots,
+              audio commentary, over predictions, and grounded match Q&amp;A.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onEnterView('centre', hasDemoSim ? 'demo' : featuredMatch?.id)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#10B981] px-6 py-3 text-sm font-semibold text-[#060C0A] transition hover:bg-[#34D399]"
+                onClick={() => onEnterView('centre', featuredMatch?.id)}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1D4ED8]"
               >
-                Enter Live Match <ArrowUpRight className="h-4 w-4" />
+                Open Match Centre <ArrowUpRight className="h-4 w-4" />
               </button>
 
               {featuredMatch && featuredMatch.lastSeq > 5 && (
                 <button
                   type="button"
                   onClick={() => onOpenHighlightsAudio(featuredMatch.id)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-medium text-[#F4F6F4] transition hover:border-white/35 hover:bg-white/[0.08]"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#0B172A]/70 px-5 py-3 text-sm font-medium text-white transition hover:border-white/45 hover:bg-white/10"
                 >
-                  <Headphones className="h-4 w-4 text-[#10B981]" /> Highlights
+                  <Headphones className="h-4 w-4 text-sky-400" /> Highlights Audio
                 </button>
               )}
             </div>
+
+            {hasDemoSim && (
+              <p className="mt-5 text-xs text-slate-400">
+                Testing live WebSocket streaming?{' '}
+                <button
+                  type="button"
+                  onClick={() => onEnterView('centre', 'demo')}
+                  className="font-medium text-slate-200 underline decoration-slate-500 underline-offset-4 transition hover:text-white"
+                >
+                  Launch backend test simulator (id: demo)
+                </button>
+              </p>
+            )}
           </div>
 
-          {/* Right 5 Cols — Signature Animated LivePitchCanvas + Score Plate */}
-          <div className="flex flex-col gap-3 lg:col-span-5">
-            <div className="rounded-xl border border-white/10 bg-[#122038]/95 p-4">
-              <div className="mb-3 flex items-center justify-between">
-                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#94A39B]">
-                  {hasDemoSim ? 'Live Delivery · CSK vs MI' : 'Latest Delivery'}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-[#10B981]">
-                  {latestBall ? `SEQ #${latestBall.seq}` : 'SYNCING'}
-                </span>
-              </div>
-              <LivePitchCanvas latestBall={latestBall} />
-              {latestBall && (
-                <p className="mt-2.5 truncate text-xs text-[#94A39B]">
-                  {latestBall.commentary}
-                </p>
-              )}
-            </div>
-
+          {/* Right 5 Cols — Real Featured Match Card + Single-Play Delivery Preview */}
+          <div className="flex flex-col gap-4 lg:col-span-5">
             {featuredMatch && (
               <button
                 type="button"
                 onClick={() => onEnterView('centre', featuredMatch.id)}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#122038]/95 px-4 py-3.5 text-left transition hover:border-[#2563EB]/60"
+                className="group rounded-2xl border border-white/15 bg-[#122038]/95 p-6 text-left transition hover:border-[#2563EB]"
               >
-                <div className="min-w-0">
-                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#94A39B]">
-                    {featuredMatch.status === 'active' ? 'Live' : 'Final'} · {featuredMatch.format}
+                <div className="flex items-center justify-between font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+                  <span className={featuredMatch.status === 'active' ? 'text-emerald-400' : 'text-amber-400'}>
+                    {featuredMatch.status === 'active' ? '● Live' : 'Final Result'} · {featuredMatch.format}
                   </span>
-                  <p className="mt-0.5 truncate text-sm font-semibold text-[#F4F6F4]">
+                  <span className="text-slate-400 transition group-hover:text-white">
+                    Scorecard ↗
+                  </span>
+                </div>
+
+                <div className="mt-4 flex items-center gap-3">
+                  <span
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold text-white"
+                    style={{ backgroundColor: getTeamStyle(fTeamA).hex }}
+                  >
+                    {getTeamStyle(fTeamA).code}
+                  </span>
+                  <p className="truncate text-base font-bold text-white">
                     {featuredMatch.title}
                   </p>
+                  {fTeamB && (
+                    <span
+                      className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold text-white"
+                      style={{ backgroundColor: getTeamStyle(fTeamB).hex }}
+                    >
+                      {getTeamStyle(fTeamB).code}
+                    </span>
+                  )}
                 </div>
-                <div className="shrink-0 text-right">
-                  <p className="font-display text-3xl font-extrabold leading-none text-[#F4F6F4] tabular-nums">
+
+                <div className="mt-5 flex items-baseline justify-between gap-3 border-t border-white/10 pt-4">
+                  <p className="font-display text-6xl font-extrabold leading-none text-white tabular-nums">
                     {featuredMatch.runs}/{featuredMatch.wickets}
                   </p>
-                  <p className="mt-0.5 font-mono text-[10px] text-[#10B981] group-hover:underline">
-                    {getTeamStyle(fTeamA).code} v {getTeamStyle(fTeamB).code} ↗
-                  </p>
+                  <div className="text-right font-mono">
+                    <p className="text-xs font-semibold text-slate-200 tabular-nums">
+                      {featuredMatch.overs} overs
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-emerald-400 tabular-nums">
+                      CRR {featuredMatch.runRate}
+                    </p>
+                  </div>
                 </div>
+
+                {featuredMatch.outcomeText && (
+                  <p className="mt-3 truncate text-xs text-slate-300">
+                    {featuredMatch.outcomeText}
+                  </p>
+                )}
               </button>
             )}
+
+            <div className="rounded-2xl border border-white/10 bg-[#122038]/95 p-4">
+              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                <span>{hasDemoSim ? 'Simulator Ball Path (id: demo)' : 'Latest Delivery Path'}</span>
+                <span className="text-sky-400">
+                  {latestBall ? `SEQ #${latestBall.seq}` : 'SYNC'}
+                </span>
+              </div>
+              <LivePitchCanvas latestBall={latestBall} />
+            </div>
           </div>
         </div>
       </section>
@@ -336,18 +372,15 @@ export function HomeShowcase({
                   <span className="text-[#94A39B]">2.5s / ball</span>
                 </div>
                 <div className="mt-4 flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 font-mono text-[10px] font-bold text-white" style={{ backgroundColor: getTeamStyle('Chennai Titans').hex }}>
-                    CSK
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#1B2D4B] font-mono text-[10px] font-bold text-sky-300">
+                    SIM
                   </span>
                   <p className="line-clamp-1 text-sm font-semibold text-[#F4F6F4]">
-                    Chennai Titans vs Mumbai Strikers
+                    Live Test Simulator (id: demo)
                   </p>
-                  <span className="ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 font-mono text-[10px] font-bold text-white" style={{ backgroundColor: getTeamStyle('Mumbai Strikers').hex }}>
-                    MI
-                  </span>
                 </div>
                 <p className="mt-3 text-xs text-[#94A39B]">
-                  Always-live simulated T20 feed
+                  Synthetic looping feed for WebSocket &amp; load testing
                 </p>
               </div>
               <div className="mt-5 flex items-center justify-between border-t border-white/[0.07] pt-3 font-mono text-[10px] uppercase tracking-wider text-[#10B981]">
