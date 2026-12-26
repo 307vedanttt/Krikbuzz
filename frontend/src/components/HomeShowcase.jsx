@@ -6,7 +6,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Headphones } from 'lucide-react';
 import { apiRequest } from '@/lib/api';
 import { HawkEye3DWagonWheel } from './HawkEye3DWagonWheel';
-import { LivePitchCanvas } from './LivePitchCanvas';
 import { BrandLogo } from './BrandLogo';
 import { formatVenue, getPlayerInitials, getTeamStyle } from '@/lib/teamMeta';
 
@@ -87,35 +86,18 @@ export function HomeShowcase({
       })
       .catch(() => {});
 
-    const previewMatchId = hasDemoSim ? 'demo' : featuredMatch?.id;
-    let lastSeq = 0;
-    const loadBalls = () => {
-      if (!previewMatchId) return;
-      apiRequest(`/api/matches/${previewMatchId}/balls?since=${lastSeq}`)
+    const previewMatchId = featuredMatch?.id || (hasDemoSim ? 'demo' : null);
+    if (previewMatchId) {
+      apiRequest(`/api/matches/${previewMatchId}/balls?since=0`)
         .then((res) => {
-          if (alive && Array.isArray(res.balls) && res.balls.length > 0) {
-            const newest = res.balls[res.balls.length - 1];
-            if (newest?.seq) lastSeq = newest.seq;
-            setPreviewBalls((prev) => {
-              const seen = new Set(prev.map((b) => b.seq));
-              const merged = [...prev, ...res.balls.filter((b) => !seen.has(b.seq))];
-              return merged.slice(-72);
-            });
+          if (alive && Array.isArray(res.balls)) {
+            setPreviewBalls(res.balls.slice(-72));
           }
         })
         .catch(() => {});
-    };
-
-    loadBalls();
-    // Lightweight incremental poll only while tab is visible
-    const iv = hasDemoSim
-      ? setInterval(() => {
-          if (!document.hidden) loadBalls();
-        }, 4000)
-      : null;
+    }
     return () => {
       alive = false;
-      if (iv) clearInterval(iv);
     };
   }, [hasDemoSim, featuredMatch?.id]);
 
@@ -143,7 +125,6 @@ export function HomeShowcase({
 
   const liveCount =
     cleanMatches.filter((m) => m.status === 'active').length + (hasDemoSim ? 1 : 0);
-  const latestBall = previewBalls.length > 0 ? previewBalls[previewBalls.length - 1] : null;
 
   const shotStats = useMemo(() => {
     const valid = previewBalls.filter(
@@ -308,16 +289,6 @@ export function HomeShowcase({
                 )}
               </button>
             )}
-
-            <div className="rounded-2xl border border-white/10 bg-[#122038]/95 p-4">
-              <div className="mb-2.5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                <span>{hasDemoSim ? 'Simulator Ball Path (id: demo)' : 'Latest Delivery Path'}</span>
-                <span className="text-sky-400">
-                  {latestBall ? `SEQ #${latestBall.seq}` : 'SYNC'}
-                </span>
-              </div>
-              <LivePitchCanvas latestBall={latestBall} />
-            </div>
           </div>
         </div>
       </section>
