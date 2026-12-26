@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { execFile } from 'node:child_process';
 import express from 'express';
 import cors from 'cors';
@@ -32,6 +33,67 @@ export function createApp(options = {}) {
         db.prepare("DELETE FROM innings_summaries WHERE match_id = 'demo' AND cycle_number < ?").run(keepFrom);
     }
     const app = express();
+    app.disable('x-powered-by');
+    // Baseline HTTP security headers
+    app.use((_req, res, next) => {
+        res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('X-Frame-Options', 'DENY');
+        res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+        res.setHeader('Permissions-Policy', 'camera=(), geolocation=(), microphone=(self)');
+        next();
+    });
+    // Request ID, structured error logging, and bounded p95 latency metrics
+    const metricsStartedAt = Date.now();
+    const latencySamples = [];
+    const MAX_LATENCY_SAMPLES = 500;
+    let totalRequests = 0;
+    let errorCount = 0;
+    app.use((req, res, next) => {
+        const requestId = req.headers['x-request-id'] || crypto.randomUUID();
+        const startNs = process.hrtime.bigint();
+        res.setHeader('x-request-id', String(requestId));
+        res.on('finish', () => {
+            const durationMs = Number(process.hrtime.bigint() - startNs) / 1e6;
+            totalRequests += 1;
+            if (res.statusCode >= 500) {
+                errorCount += 1;
+            }
+            latencySamples.push(durationMs);
+            if (latencySamples.length > MAX_LATENCY_SAMPLES) {
+                latencySamples.shift();
+            }
+            if (req.path !== '/api/health' && res.statusCode >= 400) {
+                const entry = {
+                    level: res.statusCode >= 500 ? 'error' : 'warn',
+                    requestId: String(requestId),
+                    method: req.method,
+                    path: req.path,
+                    status: res.statusCode,
+                    durationMs: Number(durationMs.toFixed(2)),
+                    timestamp: new Date().toISOString(),
+                };
+                console.error(JSON.stringify(entry));
+            }
+        });
+        next();
+    });
+    // Sliding-window auth rate limiter (20 requests / 60s per IP)
+    const authRateBuckets = new Map();
+    function authRateLimit(req, res, next) {
+        const ip = req.ip || req.socket.remoteAddress || 'unknown';
+        const now = Date.now();
+        const windowMs = 60_000;
+        const maxAttempts = 20;
+        const bucket = (authRateBuckets.get(ip) || []).filter((ts) => now - ts < windowMs);
+        if (bucket.length >= maxAttempts) {
+            res.setHeader('Retry-After', '60');
+            res.status(429).json({ error: 'Too many auth requests. Please wait a minute and try again.' });
+            return;
+        }
+        bucket.push(now);
+        authRateBuckets.set(ip, bucket);
+        next();
+    }
     app.use(cors());
     app.use(express.json({ limit: '1mb' }));
     const server = http.createServer(app);
@@ -65,6 +127,23 @@ export function createApp(options = {}) {
     }
     app.get('/api/health', (_req, res) => {
         res.json({ status: 'ok' });
+    });
+    app.get('/api/metrics', (_req, res) => {
+        const sorted = [...latencySamples].sort((a, b) => a - b);
+        const count = sorted.length;
+        const p50Ms = count > 0 ? sorted[Math.floor((count - 1) * 0.5)] : 0;
+        const p95Ms = count > 0 ? sorted[Math.floor((count - 1) * 0.95)] : 0;
+        const avgMs = count > 0 ? sorted.reduce((sum, v) => sum + v, 0) / count : 0;
+        res.json({
+            uptimeSec: Math.round((Date.now() - metricsStartedAt) / 1000),
+            totalRequests,
+            errorCount,
+            p50Ms: Number(p50Ms.toFixed(2)),
+            p95Ms: Number(p95Ms.toFixed(2)),
+            avgMs: Number(avgMs.toFixed(2)),
+            sampleSize: count,
+            wsClients: wsHub?.getClientCount() ?? 0,
+        });
     });
     // Studio neural TTS endpoint (OpenAI TTS if key configured, else Microsoft Neural edge-tts MP3)
     const ttsCache = new Map();
@@ -293,7 +372,7 @@ export function createApp(options = {}) {
         }
         res.json({ player: profile });
     });
-    app.post('/api/auth/signup', (req, res) => {
+    app.post('/api/auth/signup', authRateLimit, (req, res) => {
         const { email, password, name } = (req.body || {});
         if (!email || !password || !name) {
             res.status(400).json({ error: 'email, password, and name are required' });
@@ -323,7 +402,7 @@ export function createApp(options = {}) {
         const token = signToken(user);
         res.status(201).json({ token, user });
     });
-    app.post('/api/auth/login', (req, res) => {
+    app.post('/api/auth/login', authRateLimit, (req, res) => {
         const { email, password } = (req.body || {});
         if (!email || !password) {
             res.status(400).json({ error: 'email and password are required' });

@@ -8,7 +8,8 @@
     "build": "node --check src/server.js",
     "start": "node src/server.js",
     "test": "node --test test/*.test.js",
-    "test:load": "node scripts/ws-load-test.mjs"
+    "test:load": "node scripts/ws-load-test.mjs",
+    "backup": "node scripts/backup-db.mjs"
   },
   "dependencies": {
     "adm-zip": "^0.6.1",
