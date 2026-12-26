@@ -1049,14 +1049,18 @@ export function MatchCentre() {
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${studioView === 'home'
             ? wsStatus === 'live'
                 ? 'border-[#0F5132]/30 bg-[#0F5132]/8 text-[#0F5132] hover:border-[#0F5132]/60'
-                : wsStatus === 'dropped'
-                    ? 'border-amber-600/30 bg-amber-50 text-amber-800'
-                    : 'border-red-600/30 bg-red-50 text-red-800'
+                : wsStatus === 'connecting'
+                    ? 'border-[#E2E0D8] bg-[#F6F5F0] text-[#4B5563]'
+                    : wsStatus === 'dropped'
+                        ? 'border-amber-600/30 bg-amber-50 text-amber-800'
+                        : 'border-red-600/30 bg-red-50 text-red-800'
             : wsStatus === 'live'
                 ? 'border-floodlight/40 bg-floodlight/10 text-floodlight hover:border-floodlight/75'
-                : wsStatus === 'dropped'
-                    ? 'border-boundary/40 bg-boundary/10 text-boundary'
-                    : 'border-wicket/40 bg-wicket/10 text-red-200'}`}
+                : wsStatus === 'connecting'
+                    ? 'border-white/15 bg-white/[0.04] text-slate-300'
+                    : wsStatus === 'dropped'
+                        ? 'border-boundary/40 bg-boundary/10 text-boundary'
+                        : 'border-wicket/40 bg-wicket/10 text-red-200'}`}
           >
             {wsStatus === 'live' ? (<Radio className="h-3 w-3 animate-pulse"/>) : (<WifiOff className="h-3 w-3"/>)}
             <span className="hidden sm:inline">

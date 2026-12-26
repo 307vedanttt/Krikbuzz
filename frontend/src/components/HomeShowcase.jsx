@@ -426,8 +426,10 @@ export function HomeShowcase({
 
                 <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#ECEAE3] pt-3 text-xs text-[#4B5563]">
                   <span className="truncate">
-                    {m.overs === 'Live'
+                    {m.status === 'active' && m.overs === 'Live'
                       ? 'Live score updating every 10s'
+                      : m.status === 'upcoming'
+                      ? (m.venue ? formatVenue(m.venue) : 'Upcoming fixture')
                       : m.outcomeText || (m.venue ? formatVenue(m.venue) : 'View scorecard')}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#6B7280] transition group-hover:translate-x-0.5 group-hover:text-[#0F5132]" />
