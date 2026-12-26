@@ -6,3 +6,6 @@ build/
 .env.*
 .DS_Store
 .claude-sync/
+backend/data/backups/
+backend/data/*.db-shm
+backend/data/*.db-wal
