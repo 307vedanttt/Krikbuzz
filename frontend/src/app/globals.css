@@ -19,24 +19,18 @@ html {
 }
 
 body {
-  background-color: #f1f4fa;
-  color: #0f172a;
+  background-color: #f3f4f1;
+  color: #14191f;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Tactile modern light background: subtle pitch-line grid + stadium daylight wash */
-.modern-sports-bg {
-  background-color: #eef2f9;
+/* Subtle architectural concentric boundary arcs for dark/saturated editorial bands */
+.editorial-arcs {
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% -8%, rgba(29, 78, 216, 0.14), transparent 68%),
-    radial-gradient(ellipse 48% 36% at 96% 24%, rgba(5, 150, 105, 0.10), transparent 65%),
-    radial-gradient(ellipse 45% 32% at 4% 62%, rgba(234, 88, 12, 0.07), transparent 65%),
-    radial-gradient(circle at 50% 42%, transparent 32%, rgba(29, 78, 216, 0.035) 32.3%, transparent 32.7%),
-    radial-gradient(circle at 50% 42%, transparent 48%, rgba(15, 23, 42, 0.03) 48.2%, transparent 48.5%),
-    radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
-  background-attachment: fixed;
+    radial-gradient(circle at 88% 18%, transparent 18%, rgba(243, 244, 241, 0.05) 18.2%, transparent 18.6%),
+    radial-gradient(circle at 88% 18%, transparent 32%, rgba(243, 244, 241, 0.045) 32.2%, transparent 32.6%),
+    radial-gradient(circle at 88% 18%, transparent 48%, rgba(243, 244, 241, 0.035) 48.2%, transparent 48.6%);
 }
 
 /* Tailored thin neutral scrollbars */
