@@ -87,6 +87,8 @@ export function MatchCentre() {
     const [wsReadyMatchId, setWsReadyMatchId] = useState(null);
     const [dropCountdown, setDropCountdown] = useState(0);
     const [replayedNotice, setReplayedNotice] = useState(null);
+    const [liveEventToast, setLiveEventToast] = useState(null);
+    const toastTimerRef = useRef(null);
     const [simulating, setSimulating] = useState(false);
     const wsRef = useRef(null);
     const seqByMatchRef = useRef({});
@@ -705,6 +707,18 @@ export function MatchCentre() {
                             }
                         }
                     }
+                    if (isBrandNew && !isReconnectingRef.current && (incoming.wicket || incoming.runs === 6 || incoming.runs === 4)) {
+                        const kind = incoming.wicket ? 'wicket' : incoming.runs === 6 ? 'six' : 'four';
+                        const label = incoming.wicket ? 'WICKET' : incoming.runs === 6 ? 'MAXIMUM 6' : 'FOUR';
+                        setLiveEventToast({
+                            key: incoming.seq,
+                            kind,
+                            label,
+                            detail: incoming.commentary || `${incoming.batter} · Over ${incoming.over}.${incoming.ball}`,
+                        });
+                        if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+                        toastTimerRef.current = setTimeout(() => setLiveEventToast(null), 2800);
+                    }
                     if (isReconnectingRef.current) {
                         replayCount += 1;
                         setReplayedNotice(`Caught up +${replayCount} missed ball(s) from seq #${since}`);
@@ -799,6 +813,29 @@ export function MatchCentre() {
             });
         }, 1000);
     }
+    // Keyboard shortcuts: "/" opens & focuses Ask, "m" toggles audio commentary
+    useEffect(() => {
+        function onKeyDown(e) {
+            const tag = e.target?.tagName?.toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.metaKey || e.ctrlKey || e.altKey) {
+                return;
+            }
+            if (e.key === '/') {
+                e.preventDefault();
+                setStudioView('centre');
+                setArenaTab('ask');
+                setMobileTab('ask');
+                setTimeout(() => {
+                    const input = document.querySelector('input[placeholder*="Ask"], input[aria-label*="Ask"], form input[type="text"]');
+                    if (input) input.focus();
+                }, 120);
+            } else if (e.key.toLowerCase() === 'm') {
+                handleToggleAudio();
+            }
+        }
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    });
     async function handleAuth(mode, payload) {
         const endpoint = mode === 'login' ? '/api/auth/login' : '/api/auth/signup';
         const res = await apiRequest(endpoint, {
@@ -995,11 +1032,19 @@ export function MatchCentre() {
 
         {/* Minimal Right Controls */}
         <div className="order-2 flex shrink-0 items-center gap-2 lg:order-3">
-          <div role="status" aria-atomic="true" className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition ${wsStatus === 'live'
-            ? 'border-floodlight/40 bg-floodlight/10 text-floodlight'
+          <button
+            type="button"
+            onClick={triggerNetworkDropDemo}
+            disabled={dropCountdown > 0 || !matchId}
+            title="Click to simulate an 8s network drop and verify missed-ball replay catch-up"
+            role="status"
+            aria-atomic="true"
+            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${wsStatus === 'live'
+            ? 'border-floodlight/40 bg-floodlight/10 text-floodlight hover:border-floodlight/75'
             : wsStatus === 'dropped'
                 ? 'border-boundary/40 bg-boundary/10 text-boundary'
-                : 'border-wicket/40 bg-wicket/10 text-red-200'}`}>
+                : 'border-wicket/40 bg-wicket/10 text-red-200'}`}
+          >
             {wsStatus === 'live' ? (<Radio className="h-3 w-3 animate-pulse"/>) : (<WifiOff className="h-3 w-3"/>)}
             <span className="hidden sm:inline">
               {wsStatus === 'live' &&
@@ -1010,7 +1055,7 @@ export function MatchCentre() {
               {wsStatus === 'dropped' && `Retry ${dropCountdown}s`}
               {wsStatus === 'offline' && (offlineMode ? 'Offline' : 'Retry')}
             </span>
-          </div>
+          </button>
 
           <button type="button" onClick={() => void handleToggleWicketAlerts()} aria-label="Toggle wicket alerts" title="Enable browser push notifications for live wickets" className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition ${wicketAlerts
             ? 'border-wicket/50 bg-wicket/15 text-red-200'
@@ -1297,6 +1342,36 @@ export function MatchCentre() {
       </main>
         </>)}
       </>)}
+
+      {liveEventToast && (
+        <div
+          key={liveEventToast.key}
+          role="status"
+          aria-live="polite"
+          className={`stinger-pop fixed bottom-5 left-4 right-4 z-40 flex max-w-md items-center gap-3 rounded-xl border px-4 py-3 shadow-2xl backdrop-blur-md sm:right-auto ${
+            liveEventToast.kind === 'wicket'
+              ? 'border-violet-400/60 bg-[#15171C]/95 text-violet-100'
+              : liveEventToast.kind === 'six'
+              ? 'border-red-400/60 bg-[#15171C]/95 text-red-100'
+              : 'border-sky-400/60 bg-[#15171C]/95 text-sky-100'
+          }`}
+        >
+          <span
+            className={`shrink-0 rounded-md px-2 py-0.5 font-display text-sm font-extrabold uppercase tracking-wider text-white ${
+              liveEventToast.kind === 'wicket'
+                ? 'bg-violet-600'
+                : liveEventToast.kind === 'six'
+                ? 'bg-red-600'
+                : 'bg-sky-600'
+            }`}
+          >
+            {liveEventToast.label}
+          </span>
+          <p className="truncate text-xs font-medium text-zinc-200">
+            {liveEventToast.detail}
+          </p>
+        </div>
+      )}
 
       <AuthModal open={authModalOpen} onClose={() => setAuthModalOpen(false)} onAuth={handleAuth}/>
 
