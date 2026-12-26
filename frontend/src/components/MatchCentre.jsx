@@ -997,11 +997,11 @@ export function MatchCentre() {
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
     return (<div ref={stageRef} className={studioView === 'home'
-            ? 'min-h-screen w-full bg-[#0B1014]'
+            ? 'min-h-screen w-full bg-[#060A16]'
             : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
-      {/* Unified Dark Top Navigation Bar */}
+      {/* Unified Broadcast Navy Top Navigation Bar */}
       <header className={studioView === 'home'
-            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#0E0F12]/90 px-4 py-3 text-white backdrop-blur-md sm:px-6'
+            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-slate-700/40 bg-[#060A16]/90 px-4 py-3 text-white backdrop-blur-md sm:px-6'
             : 'bento-surface sticky top-3 z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5'}>
         <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
           <BrandLogo size="md" />

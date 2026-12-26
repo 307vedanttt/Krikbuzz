@@ -19,8 +19,11 @@ html {
 }
 
 body {
-  background-color: #0e0f12;
-  color: #f4f4f5;
+  background-color: #060a16;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(30, 58, 138, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(225, 29, 72, 0.08), transparent 60%);
+  color: #f8fafc;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -60,12 +63,23 @@ body {
   }
 }
 
-/* Editorial Sports Studio matte card — calm, flat, zero neon glow spam */
+/* Broadcast navy elevated card */
 .bento-surface {
   position: relative;
-  background-color: #15171c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  background: linear-gradient(180deg, rgba(16, 25, 51, 0.96) 0%, rgba(11, 17, 36, 0.98) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* F1 / IPL diagonal broadcast header accent */
+.broadcast-stripe {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    rgba(255, 255, 255, 0.03) 0px,
+    rgba(255, 255, 255, 0.03) 8px,
+    transparent 8px,
+    transparent 16px
+  );
 }
 
 .bento-spotlight > :not(.absolute) {

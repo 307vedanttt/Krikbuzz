@@ -3,14 +3,16 @@ const config = {
     theme: {
         extend: {
             colors: {
-                void: '#0A0B0E',
-                obsidian: '#0E0F12',
-                stadium: '#15171C',
-                carbon: '#1C1F26',
+                void: '#040711',
+                obsidian: '#060A16',
+                stadium: '#0D1429',
+                carbon: '#131D3A',
                 floodlight: '#10B981',
                 boundary: '#F59E0B',
-                wicket: '#EF4444',
-                telemetry: '#60A5FA',
+                wicket: '#E11D48',
+                telemetry: '#38BDF8',
+                crimson: '#E11D48',
+                gold: '#FBBF24',
             },
             fontFamily: {
                 display: ['var(--font-display)', 'Barlow Condensed', 'system-ui', 'sans-serif'],
