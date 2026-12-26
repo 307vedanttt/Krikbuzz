@@ -997,17 +997,17 @@ export function MatchCentre() {
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
     return (<div ref={stageRef} className={studioView === 'home'
-            ? 'min-h-screen w-full bg-[#08090C] text-[#F5F0E6]'
-            : 'min-h-screen w-full bg-[#08090C] text-[#F5F0E6]'}>
+            ? 'min-h-screen w-full bg-[#F2F4F1] text-[#14191F]'
+            : 'min-h-screen w-full bg-[#14191F] text-slate-100'}>
       <div className={studioView === 'home'
             ? 'w-full'
             : 'mx-auto max-w-[1440px] overflow-x-hidden px-4 pb-14 pt-4 sm:px-6'}>
-      {/* Sticky Nocturne Obsidian Top Navigation Bar */}
+      {/* Sticky Editorial Top Navigation Bar */}
       <header className={studioView === 'home'
-            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/20 bg-[#08090C]/90 px-5 py-3 text-[#F5F0E6] backdrop-blur-md sm:px-10'
+            ? 'sticky top-0 z-30 flex w-full flex-wrap items-center justify-between gap-3 border-b border-[#14191F]/15 bg-[#F2F4F1]/95 px-5 py-2.5 text-[#14191F] backdrop-blur-md sm:px-10'
             : 'bento-surface sticky top-3 z-30 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5'}>
         <button type="button" onClick={() => setStudioView('home')} className="flex shrink-0 items-center text-left transition hover:opacity-85">
-          <BrandLogo size="md" tone="dark" />
+          <BrandLogo size="md" tone={studioView === 'home' ? 'light' : 'dark'} />
         </button>
 
         {/* Clean Underline Navigation */}
@@ -1027,10 +1027,10 @@ export function MatchCentre() {
             const active = studioView === v.id;
             return (<button key={v.id} type="button" aria-pressed={active} onClick={() => setStudioView(v.id)} className={`relative shrink-0 py-1.5 text-[12.5px] font-semibold transition ${studioView === 'home'
                     ? active
-                        ? 'text-[#F5F0E6] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#D4AF37]'
-                        : 'text-[#9CA3AF] hover:text-[#F5F0E6]'
+                        ? 'text-[#14191F] after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#AD1049]'
+                        : 'text-[#4B5563] hover:text-[#14191F]'
                     : active
-                        ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-emerald-400'
+                        ? 'text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-[#AD1049]'
                         : 'text-zinc-400 hover:text-zinc-100'}`}>
                 {v.label}
               </button>);
@@ -1048,12 +1048,12 @@ export function MatchCentre() {
             aria-atomic="true"
             className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] border px-2.5 py-1 font-mono text-[10px] font-semibold tabular-nums transition disabled:cursor-default ${studioView === 'home'
             ? wsStatus === 'live'
-                ? 'border-[#D4AF37]/45 bg-[#D4AF37]/10 text-[#E8C86C] hover:border-[#D4AF37]'
+                ? 'border-[#14191F]/25 bg-white text-[#14191F] hover:border-[#AD1049]'
                 : wsStatus === 'connecting'
-                    ? 'border-white/15 bg-white/[0.04] text-zinc-300'
+                    ? 'border-[#14191F]/15 bg-transparent text-[#4B5563]'
                     : wsStatus === 'dropped'
-                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-                        : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+                        ? 'border-amber-700/35 bg-amber-50 text-amber-900'
+                        : 'border-[#AD1049]/40 bg-rose-50 text-[#AD1049]'
             : wsStatus === 'live'
                 ? 'border-floodlight/40 bg-floodlight/10 text-floodlight hover:border-floodlight/75'
                 : wsStatus === 'connecting'
@@ -1094,7 +1094,7 @@ export function MatchCentre() {
               <button type="button" onClick={handleLogout} aria-label="Sign out" title="Sign out" className={`rounded-full p-1 ${studioView === 'home' ? 'text-[#6B7280] hover:bg-black/5 hover:text-[#111827]' : 'text-slate-400 hover:bg-white/10 hover:text-white'}`}>
                 <LogOut className="h-3.5 w-3.5"/>
               </button>
-            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className={`inline-flex items-center gap-1.5 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] transition ${studioView === 'home' ? 'rounded-[2px] bg-[#D4AF37] text-[#08090C] hover:bg-[#E8C86C]' : 'rounded-lg bg-white text-[#08090C] hover:bg-zinc-200'}`}>
+            </div>) : (<button type="button" onClick={() => setAuthModalOpen(true)} className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] transition ${studioView === 'home' ? 'rounded-[2px] bg-[#14191F] text-[#F2F4F1] hover:bg-[#AD1049]' : 'rounded-lg bg-white text-[#0F1215] hover:bg-zinc-200'}`}>
               <LogIn className="h-3.5 w-3.5"/>
               Sign In
             </button>)}

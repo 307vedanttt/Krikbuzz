@@ -73,7 +73,7 @@ export function BrandLogo({ size = 'md', showHindi = true, tone = 'dark' }) {
         {showHindi && (
           <span
             className={`font-hindi text-xs font-semibold leading-none ${
-              isLight ? 'text-[#AD1049]' : 'text-[#D4AF37]'
+              isLight ? 'text-[#AD1049]' : 'text-rose-400'
             }`}
           >
             क्रिकबज़
