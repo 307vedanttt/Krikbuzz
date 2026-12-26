@@ -997,7 +997,7 @@ export function MatchCentre() {
     const latestBall = balls.length > 0 ? balls[balls.length - 1] : null;
     const currentSeq = (matchId ? seqByMatchRef.current[matchId] : undefined) ?? match?.lastSeq ?? 0;
     return (<div ref={stageRef} className={studioView === 'home'
-            ? 'min-h-screen w-full bg-[#F4F6FB] text-[#0F172A]'
+            ? 'modern-sports-bg min-h-screen w-full text-[#0F172A]'
             : 'min-h-screen w-full bg-[#0F1215] text-slate-100'}>
       <div className={studioView === 'home'
             ? 'w-full'

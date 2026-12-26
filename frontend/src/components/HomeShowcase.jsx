@@ -118,7 +118,7 @@ export function HomeShowcase({
   const [fTeamA, fTeamB] = splitTeams(featuredMatch?.title || '');
 
   return (
-    <div ref={rootRef} className="w-full overflow-x-clip bg-[#F4F6FB] text-[#0F172A]">
+    <div ref={rootRef} className="modern-sports-bg w-full overflow-x-clip text-[#0F172A]">
       {/* 0. LIVE SCORE STRIP */}
       <div className="w-full border-b border-[#DCE3F0] bg-white">
         <div className="no-scrollbar mx-auto flex w-full max-w-[1440px] items-center gap-2 overflow-x-auto px-4 py-2 sm:px-8">
