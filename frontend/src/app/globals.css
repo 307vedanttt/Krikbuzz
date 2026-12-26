@@ -53,6 +53,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+@media (max-width: 1023px) {
+  .mobile-nav-fade {
+    -webkit-mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 86%, transparent 100%);
+  }
+}
+
 /* Editorial Sports Studio matte card — calm, flat, zero neon glow spam */
 .bento-surface {
   position: relative;

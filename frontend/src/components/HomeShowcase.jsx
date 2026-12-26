@@ -256,7 +256,7 @@ export function HomeShowcase({
           <div className="max-w-[540px]">
             <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              {liveCount > 0 ? `${liveCount} live match feed active` : 'Live & archived cricket'}
+              {liveCount > 0 ? `${liveCount} live match ${liveCount === 1 ? 'feed' : 'feeds'} active` : 'Live & archived cricket'}
             </div>
 
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.75rem]">
