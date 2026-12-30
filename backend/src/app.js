@@ -637,12 +637,32 @@ export function createApp(options = {}) {
         }
         try {
             const prediction = engine.submitPrediction(req.user.id, matchId, targetInnings, targetOver, bucket);
-            res.status(201).json({ prediction });
+            const stats = engine.getPredictionStats(matchId, targetInnings, targetOver);
+            if (stats) {
+                wsHub?.broadcast({ type: 'prediction_stats', ...stats });
+            }
+            res.status(201).json({ prediction, stats });
         }
         catch (err) {
             const status = err.status || 400;
             res.status(status).json({ error: err.message });
         }
+    });
+    app.get('/api/matches/:id/predictions/stats', (req, res) => {
+        const matchId = paramId(req);
+        const match = engine.getMatchRow(matchId);
+        if (!match) {
+            res.status(404).json({ error: 'Match not found' });
+            return;
+        }
+        const innings = req.query.innings !== undefined ? Number(req.query.innings) : Number(match.innings);
+        const over = req.query.over !== undefined ? Number(req.query.over) : 1;
+        if (!Number.isInteger(innings) || !Number.isInteger(over)) {
+            res.status(400).json({ error: 'innings and over must be integers' });
+            return;
+        }
+        const stats = engine.getPredictionStats(matchId, innings, over);
+        res.json(stats || { matchId, innings, over, total: 0, counts: { '0-5': 0, '6-10': 0, '11+': 0 } });
     });
     app.get('/api/matches/:id/predictions/me', requireAuth, (req, res) => {
         const predictions = engine.getUserPredictions(req.user.id, paramId(req));

@@ -786,6 +786,14 @@ export class MatchEngine {
             (innings === 2 && target !== null && updatedRuns >= target);
         if (overJustFinished || inningsEnded) {
             this.scoreOverPredictions(matchId, cycleNumber, innings, overNum);
+            if (overJustFinished && !inningsEnded) {
+                this.broadcast({
+                    type: 'prediction_lock',
+                    matchId,
+                    innings,
+                    over: overNum + 1,
+                });
+            }
         }
         let cycleCompleted = false;
         if (inningsEnded) {
@@ -1029,6 +1037,31 @@ export class MatchEngine {
             innings,
             over,
             bucket,
+        };
+    }
+    getPredictionStats(matchId, innings, overNum) {
+        const match = this.getMatchRow(matchId);
+        if (!match)
+            return null;
+        const cycleNumber = Number(match.cycle_number);
+        const rows = this.db
+            .prepare('SELECT bucket, COUNT(*) as count FROM predictions WHERE match_id = ? AND cycle_number = ? AND innings = ? AND over_num = ? GROUP BY bucket')
+            .all(matchId, cycleNumber, innings, overNum);
+        const counts = { '0-5': 0, '6-10': 0, '11+': 0 };
+        let total = 0;
+        for (const r of rows) {
+            if (r.bucket in counts) {
+                const c = Number(r.count);
+                counts[r.bucket] = c;
+                total += c;
+            }
+        }
+        return {
+            matchId,
+            innings,
+            over: overNum,
+            total,
+            counts,
         };
     }
     scoreOverPredictions(matchId, cycleNumber, innings, overNum) {

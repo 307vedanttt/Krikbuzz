@@ -84,6 +84,8 @@ export function MatchCentre() {
     const [selectedVoiceName, setSelectedVoiceName] = useState(BROADCAST_VOICES[0].id);
     const [broadcastStatus, setBroadcastStatus] = useState(null);
     const [wsStatus, setWsStatus] = useState('connecting');
+    const [viewerCount, setViewerCount] = useState(0);
+    const [predictionStatsMap, setPredictionStatsMap] = useState({});
     const [wsReadyMatchId, setWsReadyMatchId] = useState(null);
     const [dropCountdown, setDropCountdown] = useState(0);
     const [replayedNotice, setReplayedNotice] = useState(null);
@@ -743,10 +745,18 @@ export function MatchCentre() {
                     const rx = msg;
                     setReactions((prev) => [...prev.slice(-15), rx]);
                 }
+                else if (msg.type === 'presence' && typeof msg.viewers === 'number') {
+                    setViewerCount(msg.viewers);
+                }
+                else if (msg.type === 'prediction_stats' && typeof msg.over === 'number' && typeof msg.innings === 'number') {
+                    const key = `${msg.innings}:${msg.over}`;
+                    setPredictionStatsMap((prev) => ({ ...prev, [key]: msg }));
+                }
                 else if (msg.type === 'world_scores' && Array.isArray(msg.scores)) {
                     setWorldScores(msg.scores);
                 }
                 else if (msg.type === 'prediction_scored' ||
+                    msg.type === 'prediction_lock' ||
                     msg.type === 'summary' ||
                     msg.type === 'match_update') {
                     scheduleRefresh(targetId, token);
@@ -1066,8 +1076,8 @@ export function MatchCentre() {
             <span className="hidden sm:inline">
               {wsStatus === 'live' &&
             (match?.status === 'active' && studioView !== 'home'
-                ? `LIVE · #${currentSeq}`
-                : 'Connected')}
+                ? `LIVE · #${currentSeq}${viewerCount > 0 ? ` · ${viewerCount} watching` : ''}`
+                : `Connected${viewerCount > 0 ? ` · ${viewerCount}` : ''}`)}
               {wsStatus === 'connecting' && 'Connecting'}
               {wsStatus === 'dropped' && `Retry ${dropCountdown}s`}
               {wsStatus === 'offline' && (offlineMode ? 'Offline' : 'Retry')}
@@ -1344,7 +1354,7 @@ export function MatchCentre() {
 
           <div className="space-y-4">
             <div className={`${mobileTab === 'predict' ? 'block lg:hidden' : 'hidden'} ${arenaTab === 'predict' || arenaTab === 'all' ? 'lg:block' : ''}`}>
-              {match && (<PredictPanel match={match} user={user} myPredictions={myPredictions} leaderboard={leaderboard} onSubmitPrediction={handleSubmitPrediction} onRequireAuth={() => setAuthModalOpen(true)} onSwitchToDemo={() => setMatchId('demo')} onStartReplay={() => handleToggleReplay('start')}/>)}
+              {match && (<PredictPanel match={match} user={user} myPredictions={myPredictions} leaderboard={leaderboard} liveStatsMap={predictionStatsMap} onSubmitPrediction={handleSubmitPrediction} onRequireAuth={() => setAuthModalOpen(true)} onSwitchToDemo={() => setMatchId('demo')} onStartReplay={() => handleToggleReplay('start')}/>)}
             </div>
 
             <div className={`${mobileTab === 'ask' ? 'block lg:hidden' : 'hidden'} ${arenaTab === 'ask' ? 'lg:block' : ''}`}>

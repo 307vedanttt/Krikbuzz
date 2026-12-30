@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CheckCircle2, Clock, Flame, History, Lock, Play, Shield, Target, Trophy, Zap, } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
+import { apiRequest } from '@/lib/api';
 const BUCKETS = [
     {
         value: '0-5',
@@ -28,7 +29,7 @@ const BUCKETS = [
         activeCls: 'border-floodlight/60 bg-floodlight/15 hover:bg-floodlight/25',
     },
 ];
-export function PredictPanel({ match, user, myPredictions, leaderboard, onSubmitPrediction, onRequireAuth, onSwitchToDemo, onStartReplay, }) {
+export function PredictPanel({ match, user, myPredictions, leaderboard, liveStatsMap = {}, onSubmitPrediction, onRequireAuth, onSwitchToDemo, onStartReplay, }) {
     const minOpenOver = Math.min(match.maxOvers, match.nextOpenOver);
     const selectableOvers = useMemo(() => {
         if (match.status === 'completed' || match.nextOpenOver > match.maxOvers)
@@ -43,10 +44,28 @@ export function PredictPanel({ match, user, myPredictions, leaderboard, onSubmit
     const [selectedBucket, setSelectedBucket] = useState('6-10');
     const [submitting, setSubmitting] = useState(false);
     const [feedback, setFeedback] = useState(null);
+    const [fetchedStats, setFetchedStats] = useState(null);
     useEffect(() => {
         setChosenOver(minOpenOver);
     }, [match.id, match.innings, minOpenOver]);
     const targetOver = Math.max(minOpenOver, Math.min(match.maxOvers, chosenOver));
+    const statsKey = `${match.innings}:${targetOver}`;
+    useEffect(() => {
+        let active = true;
+        apiRequest(`/api/matches/${match.id}/predictions/stats?innings=${match.innings}&over=${targetOver}`)
+            .then((res) => {
+            if (active && res && typeof res.total === 'number')
+                setFetchedStats(res);
+        })
+            .catch(() => {
+            if (active)
+                setFetchedStats(null);
+        });
+        return () => {
+            active = false;
+        };
+    }, [match.id, match.innings, targetOver]);
+    const liveStats = liveStatsMap[statsKey]?.matchId === match.id ? liveStatsMap[statsKey] : fetchedStats?.matchId === match.id && fetchedStats?.over === targetOver && fetchedStats?.innings === match.innings ? fetchedStats : null;
     const alreadyPredicted = myPredictions.find((p) => p.innings === match.innings && p.over === targetOver);
     const overLocked = match.status === 'completed' ||
         match.nextOpenOver > match.maxOvers ||
@@ -192,15 +211,29 @@ export function PredictPanel({ match, user, myPredictions, leaderboard, onSubmit
                   </button>)}
               </div>)}
           </div>) : (<div className="mt-3 grid grid-cols-3 gap-2">
-            {BUCKETS.map((b) => (<button key={b.value} type="button" disabled={submitting} onClick={() => void handleLock(b.value)} className={`group rounded-tile border p-2.5 text-left transition duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-floodlight ${selectedBucket === b.value && submitting
-                    ? 'border-floodlight bg-floodlight/25'
-                    : b.activeCls}`}>
+            {BUCKETS.map((b) => {
+                const count = liveStats?.counts?.[b.value] ?? 0;
+                const total = liveStats?.total ?? 0;
+                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+                return (<button key={b.value} type="button" disabled={submitting} onClick={() => void handleLock(b.value)} className={`group rounded-tile border p-2.5 text-left transition duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-floodlight ${selectedBucket === b.value && submitting
+                        ? 'border-floodlight bg-floodlight/25'
+                        : b.activeCls}`}>
                 <div className={`font-display text-2xl font-extrabold leading-none ${b.accent}`}>
                   {b.label}
                 </div>
                 <div className="mt-1 text-[11px] font-bold text-white">{b.title}</div>
                 <div className="text-[10px] text-slate-300">{b.hint}</div>
-              </button>))}
+                {total > 0 && (<div className="mt-2">
+                    <div className="flex items-center justify-between font-mono text-[9px] text-slate-300 tabular-nums">
+                      <span>{count} pick{count === 1 ? '' : 's'}</span>
+                      <span>{pct}%</span>
+                    </div>
+                    <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                      <div className="h-full bg-floodlight transition-all duration-300" style={{ width: `${pct}%` }}/>
+                    </div>
+                  </div>)}
+              </button>);
+            })}
           </div>)}
 
         {feedback && (<p className={`mt-2.5 text-xs font-medium ${feedback.type === 'ok' ? 'text-floodlight' : 'text-wicket'}`}>

@@ -1,11 +1,40 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import { Redis } from 'ioredis';
 const REDIS_CHANNEL = 'krikbuzz:events';
+const HEARTBEAT_INTERVAL_MS = 25_000;
+const PRESENCE_THROTTLE_MS = 1_000;
+const MAX_BUFFERED_BYTES = 64 * 1024;
 export function createWsHub(server, getBallsSince, redisUrl) {
     const wss = new WebSocketServer({ server, path: '/ws' });
     const rooms = new Map();
+    const presenceTimers = new Map();
     let pub = null;
     let sub = null;
+    function safeSend(client, payload) {
+        if (client.ws.readyState !== WebSocket.OPEN)
+            return false;
+        // Backpressure guard: protect the event loop from slow/stalled consumers
+        if (client.ws.bufferedAmount > MAX_BUFFERED_BYTES)
+            return false;
+        client.ws.send(payload);
+        return true;
+    }
+    function schedulePresence(matchId) {
+        if (presenceTimers.has(matchId))
+            return;
+        const timer = setTimeout(() => {
+            presenceTimers.delete(matchId);
+            const room = rooms.get(matchId);
+            if (!room || room.size === 0)
+                return;
+            deliverToRoom({
+                type: 'presence',
+                matchId,
+                viewers: room.size,
+            });
+        }, PRESENCE_THROTTLE_MS);
+        presenceTimers.set(matchId, timer);
+    }
     function deliverToRoom(event) {
         const targetRooms = event.matchId === 'world'
             ? Array.from(rooms.values())
@@ -28,7 +57,7 @@ export function createWsHub(server, getBallsSince, redisUrl) {
                         continue;
                     client.lastSentSeq = event.seq;
                 }
-                client.ws.send(payload);
+                safeSend(client, payload);
             }
         }
     }
@@ -60,6 +89,30 @@ export function createWsHub(server, getBallsSince, redisUrl) {
             sub = null;
         }
     }
+    // Heartbeat sweep to terminate half-open/dead sockets and keep presence accurate
+    const heartbeatTimer = setInterval(() => {
+        for (const [matchId, room] of rooms.entries()) {
+            let removed = false;
+            for (const client of room) {
+                if (!client.isAlive) {
+                    room.delete(client);
+                    client.ws.terminate();
+                    removed = true;
+                    continue;
+                }
+                client.isAlive = false;
+                if (client.ws.readyState === WebSocket.OPEN) {
+                    client.ws.ping();
+                }
+            }
+            if (room.size === 0) {
+                rooms.delete(matchId);
+            }
+            else if (removed) {
+                schedulePresence(matchId);
+            }
+        }
+    }, HEARTBEAT_INTERVAL_MS);
     wss.on('connection', (ws, req) => {
         const reqUrl = new URL(req.url || '/ws', 'http://localhost');
         const matchId = reqUrl.searchParams.get('matchId') || 'demo';
@@ -70,8 +123,12 @@ export function createWsHub(server, getBallsSince, redisUrl) {
             matchId,
             lastSentSeq: since,
             ready: false,
+            isAlive: true,
             buffer: [],
         };
+        ws.on('pong', () => {
+            meta.isAlive = true;
+        });
         let set = rooms.get(matchId);
         if (!set) {
             set = new Set();
@@ -84,6 +141,8 @@ export function createWsHub(server, getBallsSince, redisUrl) {
                 room.delete(meta);
                 if (room.size === 0)
                     rooms.delete(matchId);
+                else
+                    schedulePresence(matchId);
             }
         });
         ws.on('error', () => {
@@ -113,6 +172,11 @@ export function createWsHub(server, getBallsSince, redisUrl) {
             }
             meta.buffer = [];
             meta.ready = true;
+            // Send exact real viewer count on join and notify others (throttled)
+            const roomSize = rooms.get(matchId)?.size ?? 1;
+            safeSend(meta, JSON.stringify({ type: 'presence', matchId, viewers: roomSize }));
+            if (roomSize > 1)
+                schedulePresence(matchId);
         }
         catch {
             meta.ready = true;
@@ -137,6 +201,11 @@ export function createWsHub(server, getBallsSince, redisUrl) {
             return total;
         },
         async close() {
+            clearInterval(heartbeatTimer);
+            for (const timer of presenceTimers.values()) {
+                clearTimeout(timer);
+            }
+            presenceTimers.clear();
             for (const room of rooms.values()) {
                 for (const client of room) {
                     client.ws.terminate();
